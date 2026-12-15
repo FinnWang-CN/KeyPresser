@@ -9,7 +9,7 @@
     const href = link.getAttribute("href");
     let name;
     if (/github\.com\/FinnWang-CN\/KeyPresser\/releases\/download\//i.test(href) ||
-        (link.classList.contains("download-btn") && /feijipan\.com|pan\.baidu\.com/i.test(href))) name = "download_click";
+        /gitcode\.com\/FinnWang\/KeyPresser\/releases\/download\//i.test(href)) name = "download_click";
     else if (/^(?:\.\/)?pricing\.html(?:#.*)?$/.test(href)) name = "pricing_click";
     else if (/#download$/.test(href)) name = "download_section_click";
     if (name) document.dispatchEvent(new CustomEvent("keypresser:analytics", {detail: {name: name, language: document.documentElement.lang === "en" ? "en" : "zh-CN"}}));
