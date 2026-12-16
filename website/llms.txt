@@ -6,7 +6,7 @@
 
 - [KeyPresser Professional](https://keypresser.onepeak.cn/index-en.html): Windows macro recorder and keyboard and mouse automation, with English and Simplified Chinese desktop interfaces.
 - [KeyPresser 专业版](https://keypresser.onepeak.cn/): 窗口录制回放、定时按键、鼠标助手、识图和 Python 脚本。
-- [Professional 6.6.1 release and SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.6.1): Official English Windows download, release notes and checksum ([GitCode mirror](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.6.1) for China).
+- [Professional 6.6.2 release and SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.6.2): Official English Windows download, release notes and checksum ([GitCode mirror](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.6.2) for China).
 - [Professional pricing in USD](https://keypresser.onepeak.cn/pricing.html): PayPal, one-time payments, no automatic renewal.
 - [KeyPresserNext English product information](https://keypresser.onepeak.cn/keypresser-next-en.html): Unified action editor, editable recordings, and a 15-day trial without registration. The desktop interface is available in Simplified Chinese.
 - [KeyPresserNext 中文介绍](https://keypresser.onepeak.cn/keypresser-next.html): 编辑键鼠和识图动作，支持顺序与独立运行。
