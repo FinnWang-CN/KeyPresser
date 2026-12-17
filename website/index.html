@@ -1903,23 +1903,24 @@
         }
 
         .screenshot-single {
-            max-width: 340px;
-            margin: 0 auto;
+            width: 100%;
+            max-width: 360px;
+            margin: 0;
         }
 
         .preview-stage {
             position: relative;
             width: 100%;
-            height: 540px;
+            min-height: 610px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
         }
 
         .screenshot-main-image {
             display: block;
             max-width: 100%;
-            max-height: 100%;
+            max-height: 610px;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -1927,7 +1928,7 @@
             cursor: pointer;
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
-            transition: opacity 0.16s ease, transform 0.16s ease;
+            transition: opacity 0.14s ease, transform 0.14s ease;
         }
 
         .screenshot-main-image.is-switching {
@@ -1935,28 +1936,10 @@
             transform: scale(0.988);
         }
 
-        .preview-caption {
-            margin: 12px 0 0;
-            padding: 7px 12px;
-            border-radius: 999px;
-            background: rgba(26, 29, 36, 0.78);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            text-align: center;
-            line-height: 1.4;
-            transition: border-color 0.18s ease, color 0.18s ease;
-        }
-
-        .preview-caption.is-active {
-            border-color: rgba(139, 92, 246, 0.48);
-            color: #e9d5ff;
-        }
-
         .preview-modules-layout {
             display: grid;
-            grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-            gap: 32px;
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 28px;
             align-items: start;
         }
 
@@ -2022,13 +2005,15 @@
             }
 
             .preview-side .screenshot-single {
-                max-width: 300px;
+                max-width: 320px;
                 margin: 0 auto;
             }
 
             .preview-stage {
-                height: auto;
-                min-height: 360px;
+                min-height: 0;
+            }
+
+            .screenshot-main-image {
                 max-height: 480px;
             }
         }
@@ -2042,8 +2027,7 @@
                 max-width: 260px;
             }
 
-            .preview-stage {
-                min-height: 300px;
+            .screenshot-main-image {
                 max-height: 420px;
             }
         }
@@ -4202,12 +4186,11 @@
                         <div class="preview-stage">
                             <img id="modulesPreviewImg" src="carousel/home-6.7.0.png" alt="KeyPresser专业版 6.7.0 主界面" width="410" height="740" loading="lazy" onclick="openImageModal(this.src)" class="screenshot-main-image">
                         </div>
-                        <p id="modulesPreviewCaption" class="preview-caption" data-prefix="当前预览：" data-suffix="（移出卡片恢复主界面 · 点击放大）">当前预览：主界面（悬停右侧卡片切换子窗口 · 点击放大）</p>
                     </div>
                 </div>
                 <div class="modules-side">
                     <div class="modules-grid">
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-zh.png" data-preview-title="KeyPresser 标准版" data-preview-alt="KeyPresser 键盘按键模拟子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-zh.png" data-preview-alt="KeyPresser 键盘按键模拟子窗口截图">
                     <div class="module-icon">⌨️</div>
                     <h3>KeyPresser</h3>
                     <p class="module-desc">基础的键盘按键模拟工具</p>
@@ -4218,7 +4201,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-image-zh.png" data-preview-title="KeyPresser 识图版" data-preview-alt="KeyPresser 识图版子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-image-zh.png" data-preview-alt="KeyPresser 识图版子窗口截图">
                     <div class="module-icon">👁️</div>
                     <h3>KeyPresser 识图版</h3>
                     <p class="module-desc">集成图像识别功能的按键模拟工具</p>
@@ -4229,7 +4212,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-zh.png" data-preview-title="鼠标助手" data-preview-alt="鼠标助手子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-zh.png" data-preview-alt="鼠标助手子窗口截图">
                     <div class="module-icon">🖱️</div>
                     <h3>鼠标助手</h3>
                     <p class="module-desc">向目标窗口发送鼠标消息的自动化工具</p>
@@ -4240,7 +4223,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-image-zh.png" data-preview-title="鼠标助手识图版" data-preview-alt="鼠标助手识图版子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-image-zh.png" data-preview-alt="鼠标助手识图版子窗口截图">
                     <div class="module-icon">🎯</div>
                     <h3>鼠标助手识图版</h3>
                     <p class="module-desc">集成图像识别功能的鼠标操作工具</p>
@@ -4251,7 +4234,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-hardware-zh.png" data-preview-title="KeyPresser 硬件版" data-preview-alt="KeyPresser Arduino 硬件版子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-hardware-zh.png" data-preview-alt="KeyPresser Arduino 硬件版子窗口截图">
                     <div class="module-icon">🔌</div>
                     <h3>KeyPresser硬件版</h3>
                     <p class="module-desc">基于 Arduino 硬件的按键模拟工具</p>
@@ -4262,7 +4245,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.png" data-preview-title="KeyMouseGo" data-preview-alt="KeyMouseGo 键鼠录制回放子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.png" data-preview-alt="KeyMouseGo 键鼠录制回放子窗口截图">
                     <div class="module-icon">🎬</div>
                     <h3>KeyMouseGo</h3>
                     <p class="module-desc">键盘鼠标操作录制与回放工具</p>
@@ -4273,7 +4256,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-window-recorder-zh.png" data-preview-title="窗口录制回放" data-preview-alt="窗口录制回放子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-window-recorder-zh.png" data-preview-alt="窗口录制回放子窗口截图">
                     <div class="module-icon">📹</div>
                     <h3>窗口录制回放</h3>
                     <p class="module-desc">选定窗口后录制键鼠操作，按仿真模式回放</p>
@@ -4284,7 +4267,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-python-zh.png" data-preview-title="Python 脚本系统" data-preview-alt="Python 脚本系统子窗口截图">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-python-zh.png" data-preview-alt="Python 脚本系统子窗口截图">
                     <div class="module-icon">🐍</div>
                     <h3>Python脚本系统</h3>
                     <p class="module-desc">Python 脚本执行和管理系统</p>
@@ -4981,7 +4964,6 @@
 			(function () {
 				var section = document.getElementById('modules');
 				var previewImg = document.getElementById('modulesPreviewImg');
-				var previewCaption = document.getElementById('modulesPreviewCaption');
 				var grid = section ? section.querySelector('.modules-grid') : null;
 				if (!section || !previewImg || !grid) return;
 
@@ -4990,9 +4972,6 @@
 
 				var defaultSrc = previewImg.getAttribute('src');
 				var defaultAlt = previewImg.getAttribute('alt') || '';
-				var defaultCaption = previewCaption ? previewCaption.textContent : '';
-				var hoverPrefix = previewCaption ? (previewCaption.getAttribute('data-prefix') || '') : '';
-				var hoverSuffix = previewCaption ? (previewCaption.getAttribute('data-suffix') || '') : '';
 
 				var revertTimer = null;
 				var swapTimer = null;
@@ -5012,6 +4991,11 @@
 					});
 				}
 
+				if (document.readyState === 'complete') {
+					preloadImages();
+				} else {
+					window.addEventListener('load', preloadImages, { once: true });
+				}
 				if ('IntersectionObserver' in window) {
 					var io = new IntersectionObserver(function (entries) {
 						if (entries.some(function (entry) { return entry.isIntersecting; })) {
@@ -5020,11 +5004,9 @@
 						}
 					}, { rootMargin: '250px 0px' });
 					io.observe(section);
-				} else {
-					setTimeout(preloadImages, 1200);
 				}
 
-				function setPreview(nextSrc, nextAlt, captionText, isCustom, card) {
+				function setPreview(nextSrc, nextAlt, card) {
 					preloadImages();
 					clearTimeout(revertTimer);
 					clearTimeout(swapTimer);
@@ -5034,47 +5016,36 @@
 					});
 					activeCard = card || null;
 
-					if (previewCaption) {
-						previewCaption.textContent = captionText;
-						previewCaption.classList.toggle('is-active', !!isCustom);
-					}
-
 					if (previewImg.getAttribute('src') === nextSrc) {
 						previewImg.classList.remove('is-switching');
 						return;
 					}
 
 					var myReq = ++reqId;
-					var loader = new Image();
-					var swapped = false;
-					function applySwap() {
-						if (swapped || myReq !== reqId) return;
-						swapped = true;
-						previewImg.classList.add('is-switching');
-						swapTimer = setTimeout(function () {
-							if (myReq !== reqId) return;
-							previewImg.src = nextSrc;
-							previewImg.alt = nextAlt;
-							previewImg.classList.remove('is-switching');
-						}, 70);
-					}
-					loader.onload = applySwap;
-					loader.onerror = applySwap;
-					loader.src = nextSrc;
-					if (loader.complete) applySwap();
+					previewImg.classList.add('is-switching');
+					swapTimer = setTimeout(function () {
+						if (myReq !== reqId) return;
+						var reveal = function () {
+							if (myReq === reqId) previewImg.classList.remove('is-switching');
+						};
+						previewImg.onload = reveal;
+						previewImg.onerror = reveal;
+						previewImg.src = nextSrc;
+						previewImg.alt = nextAlt;
+						if (previewImg.complete) reveal();
+					}, 55);
 				}
 
 				function showCardPreview(card) {
 					var src = card.getAttribute('data-preview');
-					var title = card.getAttribute('data-preview-title') || '';
-					var alt = card.getAttribute('data-preview-alt') || title;
-					setPreview(src, alt, hoverPrefix + title + hoverSuffix, true, card);
+					var alt = card.getAttribute('data-preview-alt') || '';
+					setPreview(src, alt, card);
 				}
 
 				function scheduleRevert(delayMs) {
 					clearTimeout(revertTimer);
 					revertTimer = setTimeout(function () {
-						setPreview(defaultSrc, defaultAlt, defaultCaption, false, null);
+						setPreview(defaultSrc, defaultAlt, null);
 					}, delayMs);
 				}
 
