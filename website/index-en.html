@@ -410,7 +410,7 @@
             line-height: 1.6;
             color: var(--text);
             background: var(--bg);
-            overflow-x: hidden;
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -527,7 +527,7 @@
             padding: 72px 0;
             position: relative;
             isolation: isolate;
-            overflow: hidden;
+            overflow: clip;
         }
 
         .page-band > .container,
@@ -1926,7 +1926,7 @@
         .preview-stage {
             position: relative;
             width: 100%;
-            min-height: 610px;
+            min-height: min(610px, calc(100vh - 112px));
             display: flex;
             align-items: flex-start;
             justify-content: center;
@@ -1935,7 +1935,7 @@
         .screenshot-main-image {
             display: block;
             max-width: 100%;
-            max-height: 610px;
+            max-height: min(610px, calc(100vh - 112px));
             width: auto;
             height: auto;
             object-fit: contain;
@@ -1943,12 +1943,7 @@
             cursor: pointer;
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
-            transition: opacity 0.14s ease, transform 0.14s ease;
-        }
-
-        .screenshot-main-image.is-switching {
-            opacity: 0.25;
-            transform: scale(0.988);
+            transition: transform 0.14s ease, border-color 0.14s ease;
         }
 
         .preview-modules-layout {
@@ -1966,6 +1961,7 @@
         .preview-side {
             position: sticky;
             top: 88px;
+            align-self: start;
         }
 
         .modules-section > .section-head {
@@ -2948,7 +2944,7 @@
 
         .fade-in.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
         }
 
         .slide-in-left {
@@ -4165,13 +4161,13 @@
                 <div class="preview-side">
                     <div class="screenshot-single">
                         <div class="preview-stage">
-                            <img id="modulesPreviewImg" src="carousel/keypresser-professional-en.png" alt="KeyPresser Professional English main interface showing all eight tools" width="410" height="740" loading="lazy" onclick="openImageModal(this.src)" class="screenshot-main-image">
+                            <img id="modulesPreviewImg" src="carousel/keypresser-professional-en.png" alt="KeyPresser Professional English main interface showing all eight tools" width="410" height="740" loading="eager" decoding="async" onclick="openImageModal(this.src)" class="screenshot-main-image">
                         </div>
                     </div>
                 </div>
                 <div class="modules-side">
                     <div class="modules-grid">
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-en.png" data-preview-alt="KeyPresser keyboard automation sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-en.webp" data-preview-alt="KeyPresser keyboard automation sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-keypresser"><img src="icons/mod_keyboard.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>KeyPresser</h3>
@@ -4184,7 +4180,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-image-en.png" data-preview-alt="KeyPresser with Image Recognition sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-image-en.webp" data-preview-alt="KeyPresser with Image Recognition sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-kp-image"><img src="icons/image_white.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>KeyPresser with Image Recognition</h3>
@@ -4197,7 +4193,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-en.png" data-preview-alt="Mouse Assistant sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-en.webp" data-preview-alt="Mouse Assistant sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-mouse"><img src="icons/mouse.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>Mouse Assistant</h3>
@@ -4210,7 +4206,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-image-en.png" data-preview-alt="Mouse Assistant with Image Recognition sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-image-en.webp" data-preview-alt="Mouse Assistant with Image Recognition sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-mouse-image"><img src="icons/image_white.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>Mouse Assistant with Image Recognition</h3>
@@ -4223,7 +4219,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-hardware-en.png" data-preview-alt="KeyPresser Hardware Edition Arduino sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-hardware-en.webp" data-preview-alt="KeyPresser Hardware Edition Arduino sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-hardware"><img src="icons/hardware.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>KeyPresser Hardware Edition</h3>
@@ -4236,7 +4232,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-window-recorder-en.png" data-preview-alt="Window Recording and Playback sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-window-recorder-en.webp" data-preview-alt="Window Recording and Playback sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-recorder"><img src="icons/window_recorder.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>Window Recording and Playback</h3>
@@ -4249,7 +4245,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.png" data-preview-alt="KeyMouseGo key and mouse recorder window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.webp" data-preview-alt="KeyMouseGo key and mouse recorder window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-keymousego"><img src="icons/recording.png" alt="" width="20" height="20" loading="lazy"></div>
                         <h3>KeyMouseGo</h3>
@@ -4262,7 +4258,7 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-python-en.png" data-preview-alt="Python Scripting system sub-window screenshot">
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-python-en.webp" data-preview-alt="Python Scripting system sub-window screenshot">
                     <div class="module-card-header">
                         <div class="module-icon icon-python"><img src="icons/pythonscrip.png" alt="" width="22" height="22" loading="lazy"></div>
                         <h3>Python Scripting</h3>
@@ -5080,44 +5076,51 @@
 
 				var defaultSrc = previewImg.getAttribute('src');
 				var defaultAlt = previewImg.getAttribute('alt') || '';
-
+				var imageCache = Object.create(null);
 				var revertTimer = null;
-				var swapTimer = null;
 				var activeCard = null;
-				var preloaded = false;
 				var reqId = 0;
 
-				function preloadImages() {
-					if (preloaded) return;
-					preloaded = true;
-					cards.forEach(function (card) {
-						var src = card.getAttribute('data-preview');
-						if (src) {
-							var img = new Image();
-							img.src = src;
+				function ensureCached(src) {
+					if (!src) return null;
+					if (imageCache[src]) return imageCache[src];
+					var img = new Image();
+					img.decoding = 'async';
+					var entry = { img: img, ready: false, callbacks: [] };
+					function markReady() {
+						if (entry.ready) return;
+						entry.ready = true;
+						var cbs = entry.callbacks.splice(0);
+						cbs.forEach(function (fn) { fn(); });
+					}
+					img.addEventListener('load', function () {
+						if (typeof img.decode === 'function') {
+							img.decode().then(markReady, markReady);
+						} else {
+							markReady();
 						}
+					}, { once: true });
+					img.addEventListener('error', markReady, { once: true });
+					img.src = src;
+					if (img.complete && img.naturalWidth > 0) {
+						markReady();
+					}
+					imageCache[src] = entry;
+					return entry;
+				}
+
+				function preloadAll() {
+					ensureCached(defaultSrc);
+					cards.forEach(function (card) {
+						ensureCached(card.getAttribute('data-preview'));
 					});
 				}
 
-				if (document.readyState === 'complete') {
-					preloadImages();
-				} else {
-					window.addEventListener('load', preloadImages, { once: true });
-				}
-				if ('IntersectionObserver' in window) {
-					var io = new IntersectionObserver(function (entries) {
-						if (entries.some(function (entry) { return entry.isIntersecting; })) {
-							preloadImages();
-							io.disconnect();
-						}
-					}, { rootMargin: '250px 0px' });
-					io.observe(section);
-				}
+				// Immediately preload and decode on DOM ready so first hover swaps instantly
+				preloadAll();
 
 				function setPreview(nextSrc, nextAlt, card) {
-					preloadImages();
 					clearTimeout(revertTimer);
-					clearTimeout(swapTimer);
 
 					cards.forEach(function (c) {
 						c.classList.toggle('is-previewing', c === card);
@@ -5125,23 +5128,28 @@
 					activeCard = card || null;
 
 					if (previewImg.getAttribute('src') === nextSrc) {
-						previewImg.classList.remove('is-switching');
 						return;
 					}
 
 					var myReq = ++reqId;
-					previewImg.classList.add('is-switching');
-					swapTimer = setTimeout(function () {
-						if (myReq !== reqId) return;
-						var reveal = function () {
-							if (myReq === reqId) previewImg.classList.remove('is-switching');
-						};
-						previewImg.onload = reveal;
-						previewImg.onerror = reveal;
+					var entry = ensureCached(nextSrc);
+					if (entry && (entry.ready || (entry.img.complete && entry.img.naturalWidth > 0))) {
+						entry.ready = true;
 						previewImg.src = nextSrc;
 						previewImg.alt = nextAlt;
-						if (previewImg.complete) reveal();
-					}, 55);
+						return;
+					}
+
+					if (entry) {
+						entry.callbacks.push(function () {
+							if (myReq !== reqId) return;
+							previewImg.src = nextSrc;
+							previewImg.alt = nextAlt;
+						});
+					} else {
+						previewImg.src = nextSrc;
+						previewImg.alt = nextAlt;
+					}
 				}
 
 				function showCardPreview(card) {
