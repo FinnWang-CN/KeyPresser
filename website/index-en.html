@@ -1989,14 +1989,48 @@
             background: rgba(32, 36, 46, 0.88);
         }
 
-        .preview-modules-layout .module-icon {
-            font-size: 1.6em;
+        .preview-modules-layout .module-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 8px;
         }
 
-        .preview-modules-layout .module-card h3 {
-            font-size: 1.05em;
-            margin-bottom: 6px;
+        .preview-modules-layout .module-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0;
+            line-height: 0;
+            margin-bottom: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .preview-modules-layout .module-icon img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .preview-modules-layout .icon-keypresser { background: linear-gradient(135deg, #22C55E, #16A34A); }
+        .preview-modules-layout .icon-kp-image { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+        .preview-modules-layout .icon-mouse { background: linear-gradient(135deg, #F59E0B, #D97706); }
+        .preview-modules-layout .icon-mouse-image { background: linear-gradient(135deg, #06B6D4, #0284C7); }
+        .preview-modules-layout .icon-hardware { background: linear-gradient(135deg, #64748B, #475569); }
+        .preview-modules-layout .icon-recorder { background: linear-gradient(135deg, #14B8A6, #0D9488); }
+        .preview-modules-layout .icon-keymousego { background: linear-gradient(135deg, #A855F7, #7C3AED); }
+        .preview-modules-layout .icon-python { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+        .preview-modules-layout .icon-python img { width: 22px; height: 22px; }
+
+        .preview-modules-layout .module-card-header h3 {
+            font-size: 1.02em;
+            margin: 0;
+            line-height: 1.25;
         }
 
         .preview-modules-layout .module-desc {
@@ -4138,8 +4172,10 @@
                 <div class="modules-side">
                     <div class="modules-grid">
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-en.png" data-preview-alt="KeyPresser keyboard automation sub-window screenshot">
-                    <div class="module-icon">⌨️</div>
-                    <h3>KeyPresser</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-keypresser"><img src="icons/mod_keyboard.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>KeyPresser</h3>
+                    </div>
                     <p class="module-desc">Basic keyboard automation</p>
                     <ul class="module-features">
                         <li>Simulate keyboard input</li>
@@ -4149,8 +4185,10 @@
                 </div>
 
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-image-en.png" data-preview-alt="KeyPresser with Image Recognition sub-window screenshot">
-                    <div class="module-icon">👁️</div>
-                    <h3>KeyPresser with Image Recognition</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-kp-image"><img src="icons/image_white.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>KeyPresser with Image Recognition</h3>
+                    </div>
                     <p class="module-desc">Keyboard automation with built-in image recognition</p>
                     <ul class="module-features">
                         <li>Locate targets using image recognition</li>
@@ -4160,8 +4198,10 @@
                 </div>
 
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-en.png" data-preview-alt="Mouse Assistant sub-window screenshot">
-                    <div class="module-icon">🖱️</div>
-                    <h3>Mouse Assistant</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-mouse"><img src="icons/mouse.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>Mouse Assistant</h3>
+                    </div>
                     <p class="module-desc">Send mouse messages to a target window</p>
                     <ul class="module-features">
                         <li>Send clicks to specified coordinates</li>
@@ -4171,8 +4211,10 @@
                 </div>
 
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-image-en.png" data-preview-alt="Mouse Assistant with Image Recognition sub-window screenshot">
-                    <div class="module-icon">🎯</div>
-                    <h3>Mouse Assistant with Image Recognition</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-mouse-image"><img src="icons/image_white.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>Mouse Assistant with Image Recognition</h3>
+                    </div>
                     <p class="module-desc">Mouse automation with built-in image recognition</p>
                     <ul class="module-features">
                         <li>Run mouse actions when a matching image is found on screen</li>
@@ -4182,8 +4224,10 @@
                 </div>
 
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-hardware-en.png" data-preview-alt="KeyPresser Hardware Edition Arduino sub-window screenshot">
-                    <div class="module-icon">🔌</div>
-                    <h3>KeyPresser Hardware Edition</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-hardware"><img src="icons/hardware.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>KeyPresser Hardware Edition</h3>
+                    </div>
                     <p class="module-desc">Arduino-based keyboard automation</p>
                     <ul class="module-features">
                         <li>Generate physical key presses using Arduino hardware</li>
@@ -4192,20 +4236,11 @@
                     </ul>
                 </div>
 
-                <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.png" data-preview-alt="KeyMouseGo key and mouse recorder window screenshot">
-                    <div class="module-icon">🎬</div>
-                    <h3>KeyMouseGo</h3>
-                    <p class="module-desc">Keyboard and mouse recording and playback</p>
-                    <ul class="module-features">
-                        <li>Record keyboard and mouse sequences</li>
-                        <li>Play back recorded actions</li>
-                        <li>Adjustable playback count and delay</li>
-                    </ul>
-                </div>
-
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-window-recorder-en.png" data-preview-alt="Window Recording and Playback sub-window screenshot">
-                    <div class="module-icon">📹</div>
-                    <h3>Window Recording and Playback</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-recorder"><img src="icons/window_recorder.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>Window Recording and Playback</h3>
+                    </div>
                     <p class="module-desc">Record keyboard and mouse input and replay it in the selected window using the configured modes</p>
                     <ul class="module-features">
                         <li>Bind to a target window with Windows or DX input modes</li>
@@ -4214,9 +4249,24 @@
                     </ul>
                 </div>
 
+                <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.png" data-preview-alt="KeyMouseGo key and mouse recorder window screenshot">
+                    <div class="module-card-header">
+                        <div class="module-icon icon-keymousego"><img src="icons/recording.png" alt="" width="20" height="20" loading="lazy"></div>
+                        <h3>KeyMouseGo</h3>
+                    </div>
+                    <p class="module-desc">Keyboard and mouse recording and playback</p>
+                    <ul class="module-features">
+                        <li>Record keyboard and mouse sequences</li>
+                        <li>Play back recorded actions</li>
+                        <li>Adjustable playback count and delay</li>
+                    </ul>
+                </div>
+
                 <div class="module-card" tabindex="0" data-preview="carousel/mod-python-en.png" data-preview-alt="Python Scripting system sub-window screenshot">
-                    <div class="module-icon">🐍</div>
-                    <h3>Python Scripting</h3>
+                    <div class="module-card-header">
+                        <div class="module-icon icon-python"><img src="icons/pythonscrip.png" alt="" width="22" height="22" loading="lazy"></div>
+                        <h3>Python Scripting</h3>
+                    </div>
                     <p class="module-desc">Write, run, and manage Python scripts</p>
                     <ul class="module-features">
                         <li>Write and run Python scripts</li>
