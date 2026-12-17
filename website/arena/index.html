@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chrono Arena — KeyPresser Demo Playground</title>
+<meta name="description" content="Chrono Arena — Official KeyPresser interactive online playground for testing keyboard automation, background window messaging, WGC/DXGI image recognition, mouse auto-clicking, window macro recording, and ScanCode/HID input.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://keypresser.onepeak.cn/arena/">
+<link rel="icon" href="/keypresser.ico" type="image/x-icon">
+<meta property="og:title" content="Chrono Arena — KeyPresser Interactive Demo Playground">
+<meta property="og:description" content="Official KeyPresser interactive online playground for testing keyboard automation, WGC/DXGI image recognition, mouse auto-clicking, window macro recording, and ScanCode/HID input.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keypresser.onepeak.cn/arena/">
+<meta property="og:image" content="https://keypresser.onepeak.cn/logo.png">
+<style>
+  :root {
+    --bg-0: #090d14;
+    --bg-1: #0f1623;
+    --bg-2: #151f31;
+    --bg-3: #1c2940;
+    --border: #2a3b58;
+    --border-bright: #3c547c;
+    --text: #e6eef9;
+    --muted: #8ea2c2;
+    --green: #4CAF50;
+    --green-glow: rgba(76, 175, 80, 0.35);
+    --blue: #2196F3;
+    --blue-glow: rgba(33, 150, 243, 0.35);
+    --amber: #FF9800;
+    --teal: #00897B;
+    --red: #ef5350;
+    --purple: #ab47bc;
+    --font: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --mono: Consolas, "Cascadia Code", "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 10%, #142238 0%, var(--bg-0) 60%);
+    color: var(--text);
+    font-family: var(--font);
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  /* Top Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, rgba(25, 37, 58, 0.94), rgba(15, 22, 35, 0.94));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(33, 150, 243, 0.35);
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    background: linear-gradient(90deg, #66bb6a, #42a5f5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .focus-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--green);
+    background: rgba(76, 175, 80, 0.14);
+    color: #81c784;
+    transition: all 0.2s ease;
+  }
+  .focus-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+  .focus-pill.unfocused {
+    border-color: var(--amber);
+    background: rgba(255, 152, 0, 0.16);
+    color: #ffb74d;
+  }
+  .focus-pill.unfocused .dot {
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+  }
+
+  .ctl-btn {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .ctl-btn:hover { border-color: var(--blue); background: var(--bg-3); }
+  .ctl-btn:active { transform: translateY(1px); }
+  .ctl-btn.active {
+    border-color: var(--green);
+    background: rgba(76, 175, 80, 0.18);
+    color: #a5d6a7;
+  }
+  .ctl-btn.danger:hover { border-color: var(--red); color: #ef9a9a; }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(21, 31, 49, 0.78);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all 0.15s ease;
+    text-align: left;
+  }
+  .tab-btn:hover { border-color: var(--border-bright); color: var(--text); background: var(--bg-2); }
+  .tab-btn.active {
+    border-color: var(--blue);
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.22), rgba(76, 175, 80, 0.14));
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(33, 150, 243, 0.18);
+  }
+  .tab-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #64b5f6;
+  }
+  .tab-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+
+  /* Main Workspace */
+  .stage {
+    flex: 1;
+    min-height: 0;
+    background: rgba(15, 22, 35, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .panel {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    gap: 12px;
+  }
+  .panel.active { display: flex; }
+
+  .hint-banner {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(33, 150, 243, 0.10);
+    border: 1px solid rgba(33, 150, 243, 0.28);
+    color: #bbdefb;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  body.clean-mode .hint-banner { display: none !important; }
+  body.clean-mode .brand-sub { display: none; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .stat-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-value { font-size: 22px; font-weight: 800; color: #ffffff; font-family: var(--mono); margin-top: 2px; }
+  .stat-value.green { color: #81c784; }
+  .stat-value.blue { color: #64b5f6; }
+  .stat-value.amber { color: #ffb74d; }
+
+  /* Tab 1: Skill Bar */
+  .boss-arena {
+    flex: 1;
+    min-height: 0;
+    background: radial-gradient(circle at 50% 45%, #1c2d48 0%, #0d1421 75%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .boss-header {
+    width: 100%;
+    max-width: 580px;
+  }
+  .boss-name-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .hp-track {
+    width: 100%;
+    height: 16px;
+    background: #0a1019;
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hp-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ef5350, #ff9800);
+    transition: width 0.12s ease-out;
+  }
+
+  .dummy-core {
+    width: 126px;
+    height: 126px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #213452, #121c2e);
+    border: 2px solid #3c5985;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+    box-shadow: 0 0 28px rgba(33, 150, 243, 0.18);
+  }
+  .dummy-core.hit {
+    transform: scale(0.94);
+    border-color: var(--amber);
+    box-shadow: 0 0 34px rgba(255, 152, 0, 0.45);
+  }
+
+  .float-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .float-num {
+    position: absolute;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff176;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    animation: floatUp 0.75s ease-out forwards;
+  }
+  .float-num.crit { font-size: 22px; color: #ff8a65; }
+  .float-num.heal { color: #81c784; }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+    25% { opacity: 1; transform: translate(-50%, -18px) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+  }
+
+  .skill-bar {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .skill-slot {
+    background: var(--bg-2);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.07s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+  }
+  .skill-slot.active {
+    transform: translateY(-2px) scale(1.04);
+    border-color: var(--green);
+    box-shadow: 0 0 18px var(--green-glow);
+    background: #1b3127;
+  }
+  .skill-key {
+    display: inline-block;
+    min-width: 28px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--bg-0);
+    border: 1px solid var(--border-bright);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .skill-name { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  .skill-cnt { font-size: 11px; color: #64b5f6; font-family: var(--mono); margin-top: 2px; }
+
+  .log-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    padding: 6px 10px;
+    background: var(--bg-0);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    min-height: 34px;
+    flex-shrink: 0;
+  }
+  .log-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-bright);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #90caf9;
+    white-space: nowrap;
+  }
+
+  /* Tab 2: Visual Alert (Static sharp SVGs for matching) */
+  .alert-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    flex-shrink: 0;
+  }
+  .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .alert-stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+  }
+  .prompt-card {
+    background: #0b111b;
+    border: 2px solid var(--border-bright);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+    padding: 18px;
+  }
+  .prompt-card.success-flash {
+    border-color: var(--green);
+    box-shadow: inset 0 0 36px rgba(76, 175, 80, 0.22);
+  }
+  /* Strictly static box for reliable template matching */
+  .template-target-box {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    background: #142033;
+    border: 2px solid #35507a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prompt-instruction {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .prompt-kbd {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--green), var(--teal));
+    font-family: var(--mono);
+    font-size: 16px;
+    color: #fff;
+    margin: 0 4px;
+  }
+  .alert-side {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  /* Tab 3: Clicker Forge */
+  .forge-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 14px;
+  }
+  .crystal-zone {
+    background: radial-gradient(circle at 50% 50%, #192b47 0%, #0a1019 78%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .crystal-btn {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 3px solid #42a5f5;
+    background: radial-gradient(circle at 35% 30%, #4fc3f7, #1565c0 65%, #0d2b57);
+    box-shadow: 0 0 38px rgba(33, 150, 243, 0.42), inset 0 0 24px rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    transition: transform 0.06s ease, box-shadow 0.1s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .crystal-btn:hover { box-shadow: 0 0 46px rgba(66, 165, 245, 0.62); }
+  .crystal-btn:active, .crystal-btn.pulse { transform: scale(0.95); }
+  .click-ring {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #80d8ff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: ringOut 0.55s ease-out forwards;
+    z-index: 3;
+  }
+  @keyframes ringOut {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+  }
+  .forge-breakdown {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13.5px;
+  }
+  .metric-row strong { font-family: var(--mono); font-size: 17px; color: #fff; }
+
+  /* Tab 4: Loot Chest Hunt (fixed 56x56 static chest + offset scatter reticle) */
+  .chest-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .dungeon-arena {
+    width: 520px;
+    height: 100%;
+    min-height: 280px;
+    max-height: 360px;
+    margin: auto 0;
+    background:
+      linear-gradient(rgba(33, 150, 243, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33, 150, 243, 0.05) 1px, transparent 1px),
+      #0a1019;
+    background-size: 32px 32px;
+    border: 2px solid var(--border-bright);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chest-target {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    /* No transform/pulse animations so pixels remain 100% deterministic for matching */
+  }
+  .scatter-panel {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .reticle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .reticle {
+    width: 124px;
+    height: 124px;
+    border-radius: 10px;
+    background: #0a1019;
+    border: 1px solid var(--border-bright);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .reticle::before, .reticle::after {
+    content: "";
+    position: absolute;
+    background: rgba(144, 202, 249, 0.25);
+  }
+  .reticle::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .reticle::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .reticle-circle {
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    border: 1px dashed rgba(76, 175, 80, 0.4);
+  }
+  .hit-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4CAF50;
+    box-shadow: 0 0 6px #4CAF50;
+    transform: translate(-50%, -50%);
+  }
+  .hit-dot.latest { background: #FF9800; box-shadow: 0 0 8px #FF9800; width: 9px; height: 9px; }
+
+  .offset-list {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    max-height: 118px;
+    overflow: hidden;
+  }
+
+  /* Tab 5: Crafting Loop */
+  .craft-panel {
+    flex: 1;
+    min-height: 0;
+    background: #0c1320;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .trail-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .craft-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+  }
+  .step-btn {
+    padding: 20px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg-2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .step-btn:hover { border-color: var(--blue); }
+  .step-btn.next-step {
+    border-color: var(--green);
+    background: rgba(76, 175, 80, 0.16);
+    box-shadow: 0 0 22px rgba(76, 175, 80, 0.28);
+  }
+  .step-btn.completed {
+    border-color: var(--teal);
+    background: rgba(0, 137, 123, 0.16);
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-0);
+    border: 1px solid var(--border-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-family: var(--mono);
+  }
+  .craft-status {
+    text-align: center;
+    font-size: 13.5px;
+    color: #90caf9;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Tab 6: ScanCode & HID Lab */
+  .hid-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 14px;
+  }
+  .kbd-board {
+    background: #0b111b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .kbd-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .vkey {
+    min-width: 54px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 3px 0 #070b11;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    transition: all 0.05s ease;
+  }
+  .vkey.wide { min-width: 96px; }
+  .vkey.space { min-width: 196px; }
+  .vkey.down {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #070b11;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    border-color: #fff;
+    color: #fff;
+  }
+  .hid-log-box {
+    background: #0a1019;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+  }
+  .hid-log-list {
+    flex: 1;
+    overflow-y: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    color: #b0bec5;
+  }
+  .hid-log-line {
+    padding: 3px 6px;
+    border-bottom: 1px solid rgba(42, 59, 88, 0.45);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hid-log-line span.code { color: #81c784; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#fff" stroke-width="2.2"/>
+          <circle cx="12" cy="12" r="3" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">CHRONO ARENA</div>
+        <div class="brand-sub" data-i18n="brandSub">KeyPresser Offline Demo Playground · Zero Copyright</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="focus-pill" id="focusPill">
+        <span class="dot"></span>
+        <span id="focusText">FOCUSED</span>
+      </div>
+      <button class="ctl-btn" id="langBtn" type="button">中文 / EN</button>
+      <button class="ctl-btn" id="cleanBtn" type="button" data-i18n="cleanMode">Clean Capture</button>
+      <button class="ctl-btn danger" id="resetBtn" type="button" data-i18n="resetAll">Reset</button>
+    </div>
+  </header>
+
+  <!-- 6 Module Tabs -->
+  <nav class="tabs" id="tabNav">
+    <button class="tab-btn active" data-tab="skill" type="button">
+      <span class="tab-tag">01 · KeyPresser</span>
+      <span class="tab-name" data-i18n="tab1">Skill Bar</span>
+    </button>
+    <button class="tab-btn" data-tab="visualKey" type="button">
+      <span class="tab-tag">02 · KeyPresser Image</span>
+      <span class="tab-name" data-i18n="tab2">Visual Alert</span>
+    </button>
+    <button class="tab-btn" data-tab="clicker" type="button">
+      <span class="tab-tag">03 · Mouse Assistant</span>
+      <span class="tab-name" data-i18n="tab3">Clicker Forge</span>
+    </button>
+    <button class="tab-btn" data-tab="chest" type="button">
+      <span class="tab-tag">04 · Mouse Image</span>
+      <span class="tab-name" data-i18n="tab4">Loot Chest Hunt</span>
+    </button>
+    <button class="tab-btn" data-tab="recorder" type="button">
+      <span class="tab-tag">05 · Window Recorder</span>
+      <span class="tab-name" data-i18n="tab5">Crafting Loop</span>
+    </button>
+    <button class="tab-btn" data-tab="hid" type="button">
+      <span class="tab-tag">06 · Hardware / ScanCode</span>
+      <span class="tab-name" data-i18n="tab6">ScanCode &amp; HID Lab</span>
+    </button>
+  </nav>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- TAB 1: KEYPRESSER -->
+    <section class="panel active" id="panel-skill">
+      <div class="hint-banner">
+        <span data-i18n="hint1">Bind this window in KeyPresser and auto-press 1–4, Q, E, Space, or F (works in foreground or when messages reach this window).</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label" data-i18n="totalCasts">Total Casts</div><div class="stat-value green" id="t1Casts">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="keysPerSec">Keys / Sec</div><div class="stat-value blue" id="t1Kps">0.0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="bossDefeated">Stages Cleared</div><div class="stat-value amber" id="t1Clears">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="lastKey">Last Key</div><div class="stat-value" id="t1Last">-</div></div>
+      </div>
+      <div class="boss-arena" id="bossArena">
+        <div class="boss-header">
+          <div class="boss-name-row">
+            <span id="bossTitle">TRAINING CORE MK-1</span>
+            <span id="bossHpText">2000 / 2000 HP</span>
+          </div>
+          <div class="hp-track"><div class="hp-fill" id="bossHpFill"></div></div>
+        </div>
+        <div class="dummy-core" id="dummyCore">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,6 56,19 56,45 32,58 8,45 8,19" stroke="#64b5f6" stroke-width="3" fill="#182944"/>
+            <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="#4CAF50" stroke-width="2.5" fill="#122138"/>
+            <circle cx="32" cy="32" r="6" fill="#ff9800"/>
+          </svg>
+        </div>
+        <div class="float-layer" id="floatLayer"></div>
+        <div class="skill-bar" id="skillBar"></div>
+      </div>
+      <div class="log-strip" id="t1Log"></div>
+    </section>
+
+    <!-- TAB 2: KEYPRESSER IMAGE -->
+    <section class="panel" id="panel-visualKey">
+      <div class="hint-banner">
+        <span data-i18n="hint2">Use "Freeze Icon" to capture a clean template screenshot in KeyPresser Image, then switch to "Auto Cycle" and let WGC trigger E / Q / F.</span>
+      </div>
+      <div class="alert-toolbar">
+        <div class="toolbar-group">
+          <button class="ctl-btn active" id="vModeCycle" type="button" data-i18n="autoCycle">Auto Cycle (2.5s)</button>
+          <button class="ctl-btn" id="vModeFreeze" type="button" data-i18n="freezeIcon">Freeze Icon for Snipping</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="ctl-btn" data-pick="E" type="button">Shield (E)</button>
+          <button class="ctl-btn" data-pick="Q" type="button">Potion (Q)</button>
+          <button class="ctl-btn" data-pick="F" type="button">Star (F)</button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label" data-i18n="matchedCount">Matched Prompts</div><div class="stat-value green" id="t2Matches">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="currentTarget">Expected Key</div><div class="stat-value blue" id="t2Expected">E</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="reactionMs">Response Time</div><div class="stat-value amber" id="t2React">- ms</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="matchState">Status</div><div class="stat-value" id="t2State">READY</div></div>
+      </div>
+      <div class="alert-stage">
+        <div class="prompt-card" id="promptCard">
+          <div class="template-target-box" id="templateTargetBox"></div>
+          <div class="prompt-instruction" id="promptInstruction"></div>
+        </div>
+        <div class="alert-side">
+          <div style="font-size:13px;font-weight:700;color:#fff;" data-i18n="targetMapping">Icon → Key Mapping</div>
+          <div class="legend-item"><span>🛡️ Blue Shield Crest</span><strong style="color:#64b5f6;font-family:var(--mono);">Key: E</strong></div>
+          <div class="legend-item"><span>🧪 Emerald Elixir</span><strong style="color:#81c784;font-family:var(--mono);">Key: Q</strong></div>
+          <div class="legend-item"><span>⭐ Amber Star Crest</span><strong style="color:#ffb74d;font-family:var(--mono);">Key: F</strong></div>
+          <div style="font-size:12px;color:var(--muted);" data-i18n="staticNote">Icon box has zero wobble animation for 100% stable WGC/DXGI matching.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MOUSE ASSISTANT -->
+    <section class="panel" id="panel-clicker">
+      <div class="hint-banner">
+        <span data-i18n="hint3">Target the central Energy Crystal with Mouse Assistant (Left / Right / Middle single or double click, foreground or background).</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label" data-i18n="totalClicks">Total Clicks</div><div class="stat-value green" id="t3Total">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="cpsLabel">Live CPS</div><div class="stat-value blue" id="t3Cps">0.0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="doubleClicks">Double Clicks</div><div class="stat-value amber" id="t3Dbl">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="lastBtn">Last Button</div><div class="stat-value" id="t3Last">-</div></div>
+      </div>
+      <div class="forge-layout">
+        <div class="crystal-zone" id="crystalZone">
+          <button class="crystal-btn" id="crystalBtn" type="button">
+            <span style="font-size:18px;" data-i18n="energyCrystal">ENERGY CORE</span>
+            <span style="font-size:12px;font-weight:500;opacity:0.85;margin-top:4px;">L / R / M / 2x</span>
+          </button>
+        </div>
+        <div class="forge-breakdown">
+          <div style="font-size:13px;font-weight:700;color:#fff;" data-i18n="clickBreakdown">Button Breakdown</div>
+          <div class="metric-row"><span data-i18n="leftClick">Left Clicks</span><strong id="t3Left">0</strong></div>
+          <div class="metric-row"><span data-i18n="rightClick">Right Clicks</span><strong id="t3Right">0</strong></div>
+          <div class="metric-row"><span data-i18n="middleClick">Middle Clicks</span><strong id="t3Middle">0</strong></div>
+          <div class="metric-row"><span data-i18n="doubleClickRow">Double Clicks</span><strong id="t3DblRow">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MOUSE ASSISTANT IMAGE -->
+    <section class="panel" id="panel-chest">
+      <div class="hint-banner">
+        <span data-i18n="hint4">Click "Pin Chest" to snip the 56×56 chest template, then switch to "Random Spawn" and run Mouse Assistant Image with Random Offset (±px).</span>
+      </div>
+      <div class="alert-toolbar">
+        <div class="toolbar-group">
+          <button class="ctl-btn active" id="cModeRandom" type="button" data-i18n="randomSpawn">Random Spawn</button>
+          <button class="ctl-btn" id="cModePin" type="button" data-i18n="pinChest">Pin Chest for Snipping</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);font-family:var(--mono);">Chest: 56×56 px · Static SVG</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label" data-i18n="chestsOpened">Chests Opened</div><div class="stat-value green" id="t4Hits">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="missedClicks">Arena Misses</div><div class="stat-value red" id="t4Miss" style="color:#ef9a9a;">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="lastOffset">Last Offset (dx, dy)</div><div class="stat-value blue" id="t4LastOff">-</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="uniqueSpots">Unique Offsets</div><div class="stat-value amber" id="t4Unique">0</div></div>
+      </div>
+      <div class="chest-layout">
+        <div class="dungeon-arena" id="dungeonArena">
+          <button class="chest-target" id="chestBtn" type="button" aria-label="Golden Loot Chest">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect x="4" y="8" width="48" height="40" rx="8" fill="#4e342e" stroke="#ffd54f" stroke-width="3"/>
+              <path d="M4 22H52" stroke="#ffd54f" stroke-width="3"/>
+              <rect x="8" y="12" width="40" height="8" rx="3" fill="#8d6e63"/>
+              <rect x="22" y="18" width="12" height="12" rx="3" fill="#ffca28" stroke="#5d4037" stroke-width="2"/>
+              <circle cx="28" cy="24" r="2.2" fill="#4e342e"/>
+            </svg>
+          </button>
+        </div>
+        <div class="scatter-panel">
+          <div style="font-size:13px;font-weight:700;color:#fff;" data-i18n="scatterTitle">Click Offset Scatter (±px from Center)</div>
+          <div class="reticle-wrap">
+            <div class="reticle" id="scatterReticle">
+              <div class="reticle-circle"></div>
+            </div>
+            <div class="offset-list" id="offsetList">Waiting for chest clicks...</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);" data-i18n="scatterNote">Shows the last 12 hits relative to the 56×56 chest center—proving Random Offset prevents clicking identical pixels.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WINDOW RECORDER -->
+    <section class="panel" id="panel-recorder">
+      <div class="hint-banner">
+        <span data-i18n="hint5">Record Steps 1 → 2 → 3 (Click or Space/F) → 4 in Window Recorder, then replay loops at custom speed with live mouse trail overlay.</span>
+      </div>
+      <div class="alert-toolbar">
+        <div class="toolbar-group">
+          <button class="ctl-btn active" id="trailToggleBtn" type="button" data-i18n="mouseTrailOn">Mouse Trail: ON</button>
+        </div>
+        <div class="toolbar-group" style="font-size:12px;color:var(--muted);">
+          <span data-i18n="loopProgLabel">Next Expected Step:</span>
+          <strong id="nextStepLabel" style="color:#81c784;font-family:var(--mono);">STEP 1</strong>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label" data-i18n="completedLoops">Completed Loops</div><div class="stat-value green" id="t5Loops">0</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="currentStep">Current Step</div><div class="stat-value blue" id="t5Step">1 / 4</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="lastCycleMs">Last Loop Time</div><div class="stat-value amber" id="t5Time">- s</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="orderErrors">Out-of-Order</div><div class="stat-value" id="t5Err">0</div></div>
+      </div>
+      <div class="craft-panel" id="craftPanel">
+        <canvas class="trail-canvas" id="trailCanvas"></canvas>
+        <div class="craft-steps">
+          <button class="step-btn next-step" data-step="1" id="cStep1" type="button">
+            <span class="step-num">1</span>
+            <strong data-i18n="step1Name">Gather Ore</strong>
+          </button>
+          <button class="step-btn" data-step="2" id="cStep2" type="button">
+            <span class="step-num">2</span>
+            <strong data-i18n="step2Name">Smelt Ingot</strong>
+          </button>
+          <button class="step-btn" data-step="3" id="cStep3" type="button">
+            <span class="step-num">3</span>
+            <strong data-i18n="step3Name">Forge (Space/F)</strong>
+          </button>
+          <button class="step-btn" data-step="4" id="cStep4" type="button">
+            <span class="step-num">4</span>
+            <strong data-i18n="step4Name">Claim Reward</strong>
+          </button>
+        </div>
+        <div class="craft-status" id="craftStatus">Click Step 1 (Gather Ore) to start a crafting loop.</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SCANCODE & HID LAB -->
+    <section class="panel" id="panel-hid">
+      <div class="hint-banner">
+        <span data-i18n="hint6">Inspect hardware ScanCode (event.code), key hold duration, and inter-key timing—ideal for KeyPresser ScanCode &amp; Arduino Hardware demos.</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-label">event.key</div><div class="stat-value green" id="t6Key">-</div></div>
+        <div class="stat-card"><div class="stat-label">event.code (ScanCode)</div><div class="stat-value blue" id="t6Code">-</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="holdMs">Hold Duration</div><div class="stat-value amber" id="t6Hold">- ms</div></div>
+        <div class="stat-card"><div class="stat-label" data-i18n="intervalMs">Interval</div><div class="stat-value" id="t6Gap">- ms</div></div>
+      </div>
+      <div class="hid-layout">
+        <div class="kbd-board" id="kbdBoard"></div>
+        <div class="hid-log-box">
+          <div style="font-size:12px;font-weight:700;color:#fff;" data-i18n="hidStream">Live Input Telemetry</div>
+          <div class="hid-log-list" id="hidLogList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const I18N = {
+    en: {
+      brandSub: "KeyPresser Offline Demo Playground · Zero Copyright",
+      focused: "FOCUSED",
+      unfocused: "UNFOCUSED · BACKGROUND ACTIVE",
+      cleanMode: "Clean Capture",
+      resetAll: "Reset",
+      tab1: "Skill Bar",
+      tab2: "Visual Alert",
+      tab3: "Clicker Forge",
+      tab4: "Loot Chest Hunt",
+      tab5: "Crafting Loop",
+      tab6: "ScanCode & HID Lab",
+      hint1: "Bind this window in KeyPresser and auto-press 1–4, Q, E, Space, or F.",
+      totalCasts: "Total Casts",
+      keysPerSec: "Keys / Sec",
+      bossDefeated: "Stages Cleared",
+      lastKey: "Last Key",
+      hint2: 'Use "Freeze Icon" to snip a clean template in KeyPresser Image, then pick "Auto Cycle" to trigger E / Q / F.',
+      autoCycle: "Auto Cycle (2.5s)",
+      freezeIcon: "Freeze Icon for Snipping",
+      matchedCount: "Matched Prompts",
+      currentTarget: "Expected Key",
+      reactionMs: "Response Time",
+      matchState: "Status",
+      targetMapping: "Icon → Key Mapping",
+      staticNote: "Icon box has zero wobble animation for reliable WGC/DXGI matching.",
+      hint3: "Target the central Energy Core with Mouse Assistant (Left / Right / Middle single or double click).",
+      totalClicks: "Total Clicks",
+      cpsLabel: "Live CPS",
+      doubleClicks: "Double Clicks",
+      lastBtn: "Last Button",
+      energyCrystal: "ENERGY CORE",
+      clickBreakdown: "Button Breakdown",
+      leftClick: "Left Clicks",
+      rightClick: "Right Clicks",
+      middleClick: "Middle Clicks",
+      doubleClickRow: "Double Clicks",
+      hint4: 'Click "Pin Chest" to snip the 56×56 chest template, then switch to "Random Spawn" with Random Offset (±px).',
+      randomSpawn: "Random Spawn",
+      pinChest: "Pin Chest for Snipping",
+      chestsOpened: "Chests Opened",
+      missedClicks: "Arena Misses",
+      lastOffset: "Last Offset (dx, dy)",
+      uniqueSpots: "Unique Offsets",
+      scatterTitle: "Click Offset Scatter (±px from Center)",
+      scatterNote: "Plots the last 12 hits around the 56×56 chest center to verify Random Pixel Offset.",
+      hint5: "Record Steps 1 → 2 → 3 (Click or Space/F) → 4 in Window Recorder, then replay with mouse trail.",
+      mouseTrailOn: "Mouse Trail: ON",
+      mouseTrailOff: "Mouse Trail: OFF",
+      loopProgLabel: "Next Expected Step:",
+      completedLoops: "Completed Loops",
+      currentStep: "Current Step",
+      lastCycleMs: "Last Loop Time",
+      orderErrors: "Out-of-Order",
+      step1Name: "Gather Ore",
+      step2Name: "Smelt Ingot",
+      step3Name: "Forge (Space/F)",
+      step4Name: "Claim Reward",
+      hint6: "Inspect physical ScanCode (event.code), hold duration, and intervals for ScanCode & Arduino HID demos.",
+      holdMs: "Hold Duration",
+      intervalMs: "Interval",
+      hidStream: "Live Input Telemetry"
+    },
+    zh: {
+      brandSub: "KeyPresser 无版权离线演示靶场 · 专为录屏打造",
+      focused: "当前激活 · FOCUSED",
+      unfocused: "已失焦 · 后台消息接收就绪",
+      cleanMode: "纯净录屏模式",
+      resetAll: "全部重置",
+      tab1: "键盘技能栏",
+      tab2: "识图触发警报",
+      tab3: "鼠标连点熔炉",
+      tab4: "随机宝箱寻宝",
+      tab5: "录制回放工坊",
+      tab6: "扫描码与硬件实验室",
+      hint1: "在 KeyPresser 选中本窗口，自动按 1–4、Q、E、Space 或 F 即可触发技能与伤害。",
+      totalCasts: "累计释放",
+      keysPerSec: "按键频率 / 秒",
+      bossDefeated: "击破波次",
+      lastKey: "最近按键",
+      hint2: "先点「冻结图标」截取清晰模板图，再切回「自动轮换」，即可用 KeyPresser 识图版触发 E / Q / F。",
+      autoCycle: "自动轮换 (2.5s)",
+      freezeIcon: "冻结图标方便截图",
+      matchedCount: "识图命中次数",
+      currentTarget: "当前目标键",
+      reactionMs: "响应耗时",
+      matchState: "状态",
+      targetMapping: "图标与按键对应表",
+      staticNote: "图标盒全程零抖动动画，确保 WGC / DXGI / GDI 每次都能稳定匹配。",
+      hint3: "打开「鼠标助手」对准中央能量核心，测试左键、右键、中键单击或双击。",
+      totalClicks: "总点击次数",
+      cpsLabel: "实时 CPS",
+      doubleClicks: "双击次数",
+      lastBtn: "最近按键",
+      energyCrystal: "能量核心",
+      clickBreakdown: "各按键点击统计",
+      leftClick: "左键点击",
+      rightClick: "右键点击",
+      middleClick: "中键点击",
+      doubleClickRow: "双击统计",
+      hint4: "先点「固定宝箱」给 56×56 宝箱截图，再切回「随机刷新」，搭配随机偏移 (±px) 观察右侧散点图。",
+      randomSpawn: "随机刷新位置",
+      pinChest: "固定宝箱方便截图",
+      chestsOpened: "开启宝箱数",
+      missedClicks: "点空次数",
+      lastOffset: "最近偏移 (dx, dy)",
+      uniqueSpots: "不重复落点数",
+      scatterTitle: "点击偏移散点图（相对中心 ±px）",
+      scatterNote: "记录最近 12 次命中相对宝箱中心的偏移，直观证明开启随机偏移后不会点在同一像素。",
+      hint5: "用「窗口录制回放」依次录制 1 → 2 → 3(点击或Space/F) → 4，再开启回放观察循环与轨迹。",
+      mouseTrailOn: "鼠标轨迹：开",
+      mouseTrailOff: "鼠标轨迹：关",
+      loopProgLabel: "当前应点步骤：",
+      completedLoops: "完成循环次数",
+      currentStep: "当前步骤",
+      lastCycleMs: "上轮耗时",
+      orderErrors: "错序点击",
+      step1Name: "1. 采集矿石",
+      step2Name: "2. 熔炼矿锭",
+      step3Name: "3. 锻造 (Space/F)",
+      step4Name: "4. 领取成品",
+      hint6: "实时显示物理扫描码 (event.code)、按下时长与间隔，适合演示「扫描码模式」与 Arduino 硬件版。",
+      holdMs: "按住时长",
+      intervalMs: "按键间隔",
+      hidStream: "实时输入遥测日志"
+    }
+  };
+
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  let lang = (urlLang === "zh" || urlLang === "en")
+    ? urlLang
+    : ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+  let activeTab = "skill";
+  let trailEnabled = true;
+
+  // ---------- Focus indicator ----------
+  const focusPill = document.getElementById("focusPill");
+  const focusText = document.getElementById("focusText");
+  function updateFocusBadge() {
+    const focused = document.hasFocus();
+    focusPill.classList.toggle("unfocused", !focused);
+    focusText.textContent = focused ? I18N[lang].focused : I18N[lang].unfocused;
+  }
+  window.addEventListener("focus", updateFocusBadge);
+  window.addEventListener("blur", updateFocusBadge);
+
+  // ---------- Language toggle ----------
+  function applyI18n() {
+    const dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.getElementById("trailToggleBtn").textContent = trailEnabled ? dict.mouseTrailOn : dict.mouseTrailOff;
+    updateFocusBadge();
+    renderPrompt();
+  }
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "en" ? "zh" : "en";
+    applyI18n();
+  });
+
+  // ---------- Clean Capture Mode ----------
+  const cleanBtn = document.getElementById("cleanBtn");
+  cleanBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("clean-mode");
+    cleanBtn.classList.toggle("active", on);
+  });
+
+  // ---------- Tabs ----------
+  document.getElementById("tabNav").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${activeTab}`));
+    if (activeTab === "recorder") resizeTrailCanvas();
+    if (activeTab === "chest") placeChest(chestPinned);
+  });
+
+  // =========================================================================
+  // TAB 1: Skill Bar
+  // =========================================================================
+  const SKILLS = [
+    { key: "1", code: "Digit1", label: "Slash", dmg: 140, crit: false },
+    { key: "2", code: "Digit2", label: "Bolt", dmg: 190, crit: false },
+    { key: "3", code: "Digit3", label: "Nova", dmg: 260, crit: true },
+    { key: "4", code: "Digit4", label: "Surge", dmg: 175, crit: false },
+    { key: "Q", code: "KeyQ", label: "Elixir", dmg: 95, heal: true },
+    { key: "E", code: "KeyE", label: "Aegis", dmg: 210, crit: false },
+    { key: "Space", code: "Space", label: "Strike", dmg: 310, crit: true },
+    { key: "F", code: "KeyF", label: "Burst", dmg: 240, crit: false }
+  ];
+  const skillState = { casts: 0, clears: 0, hp: 2000, maxHp: 2000, counts: {}, times: [], logs: [] };
+  const skillBarEl = document.getElementById("skillBar");
+
+  function buildSkillBar() {
+    skillBarEl.innerHTML = "";
+    SKILLS.forEach((s) => {
+      skillState.counts[s.code] = skillState.counts[s.code] || 0;
+      const div = document.createElement("div");
+      div.className = "skill-slot";
+      div.id = `slot-${s.code}`;
+      div.innerHTML = `<span class="skill-key">${s.key}</span><div class="skill-name">${s.label}</div><div class="skill-cnt" id="scnt-${s.code}">0</div>`;
+      div.addEventListener("click", () => triggerSkill(s));
+      skillBarEl.appendChild(div);
+    });
+  }
+
+  function spawnFloatText(text, cls) {
+    const layer = document.getElementById("floatLayer");
+    const el = document.createElement("div");
+    el.className = `float-num ${cls || ""}`;
+    el.textContent = text;
+    const rx = 44 + (Math.random() - 0.5) * 14;
+    const ry = 42 + (Math.random() - 0.5) * 8;
+    el.style.left = `${rx}%`;
+    el.style.top = `${ry}%`;
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 750);
+  }
+
+  function triggerSkill(skill) {
+    const now = performance.now();
+    skillState.casts += 1;
+    skillState.counts[skill.code] = (skillState.counts[skill.code] || 0) + 1;
+    skillState.times.push(now);
+    skillState.hp -= skill.dmg;
+    if (skillState.hp <= 0) {
+      skillState.clears += 1;
+      skillState.maxHp = 2000 + skillState.clears * 400;
+      skillState.hp = skillState.maxHp;
+      document.getElementById("bossTitle").textContent = `TRAINING CORE MK-${skillState.clears + 1}`;
+      spawnFloatText("STAGE CLEAR!", "crit");
+    } else {
+      spawnFloatText(skill.crit ? `CRIT -${skill.dmg}!` : `-${skill.dmg}`, skill.crit ? "crit" : skill.heal ? "heal" : "");
+    }
+
+    document.getElementById("t1Casts").textContent = skillState.casts;
+    document.getElementById("t1Clears").textContent = skillState.clears;
+    document.getElementById("t1Last").textContent = skill.key;
+    document.getElementById(`scnt-${skill.code}`).textContent = skillState.counts[skill.code];
+    document.getElementById("bossHpText").textContent = `${skillState.hp} / ${skillState.maxHp} HP`;
+    document.getElementById("bossHpFill").style.width = `${Math.max(0, (skillState.hp / skillState.maxHp) * 100)}%`;
+
+    const slot = document.getElementById(`slot-${skill.code}`);
+    const dummy = document.getElementById("dummyCore");
+    slot.classList.add("active");
+    dummy.classList.add("hit");
+    setTimeout(() => {
+      slot.classList.remove("active");
+      dummy.classList.remove("hit");
+    }, 110);
+
+    skillState.logs.unshift(`${skill.key}`);
+    if (skillState.logs.length > 14) skillState.logs.pop();
+    document.getElementById("t1Log").innerHTML = skillState.logs.map((k) => `<span class="log-pill">${k}</span>`).join("");
+  }
+
+  // =========================================================================
+  // TAB 2: Visual Alert (Static crisp SVG icons)
+  // =========================================================================
+  const PROMPTS = [
+    {
+      key: "E",
+      code: "KeyE",
+      en: "Shield Ready — Press",
+      zh: "护盾已就绪 — 请按",
+      svg: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6L52 14V30C52 44 43 54 32 58C21 54 12 44 12 30V14L32 6Z" fill="#1565c0" stroke="#64b5f6" stroke-width="4"/>
+              <path d="M32 16V48M20 28H44" stroke="#e3f2fd" stroke-width="4" stroke-linecap="round"/>
+            </svg>`
+    },
+    {
+      key: "Q",
+      code: "KeyQ",
+      en: "Elixir Low — Press",
+      zh: "生命药水 — 请按",
+      svg: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+              <rect x="25" y="7" width="14" height="8" rx="2" fill="#a5d6a7"/>
+              <path d="M26 15H38V23L50 42C52 47 49 54 43 54H21C15 54 12 47 14 42L26 23V15Z" fill="#2e7d32" stroke="#81c784" stroke-width="4"/>
+              <path d="M18 42H46" stroke="#c8e6c9" stroke-width="3"/>
+            </svg>`
+    },
+    {
+      key: "F",
+      code: "KeyF",
+      en: "Power Star — Press",
+      zh: "能量星辰 — 请按",
+      svg: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+              <polygon points="32,7 39,23 56,25 43,36 47,54 32,45 17,54 21,36 8,25 25,23" fill="#ef6c00" stroke="#ffd54f" stroke-width="4" stroke-linejoin="round"/>
+            </svg>`
+    }
+  ];
+  let visualFrozen = false;
+  let currentPromptIdx = 0;
+  let promptShownAt = performance.now();
+  let promptMatches = 0;
+  let autoCycleTimer = null;
+
+  function renderPrompt() {
+    const p = PROMPTS[currentPromptIdx];
+    document.getElementById("templateTargetBox").innerHTML = p.svg;
+    document.getElementById("promptInstruction").innerHTML = `${lang === "zh" ? p.zh : p.en} <span class="prompt-kbd">${p.key}</span>`;
+    document.getElementById("t2Expected").textContent = p.key;
+  }
+
+  function advancePrompt(idx) {
+    currentPromptIdx = typeof idx === "number" ? idx : (currentPromptIdx + 1) % PROMPTS.length;
+    promptShownAt = performance.now();
+    renderPrompt();
+  }
+
+  function startAutoCycle() {
+    clearInterval(autoCycleTimer);
+    if (visualFrozen) return;
+    autoCycleTimer = setInterval(() => {
+      if (!visualFrozen && activeTab === "visualKey") advancePrompt();
+    }, 2500);
+  }
+
+  document.getElementById("vModeCycle").addEventListener("click", () => {
+    visualFrozen = false;
+    document.getElementById("vModeCycle").classList.add("active");
+    document.getElementById("vModeFreeze").classList.remove("active");
+    document.getElementById("t2State").textContent = "CYCLING";
+    startAutoCycle();
+  });
+  document.getElementById("vModeFreeze").addEventListener("click", () => {
+    visualFrozen = true;
+    clearInterval(autoCycleTimer);
+    document.getElementById("vModeFreeze").classList.add("active");
+    document.getElementById("vModeCycle").classList.remove("active");
+    document.getElementById("t2State").textContent = "FROZEN";
+  });
+  document.querySelectorAll("[data-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = PROMPTS.findIndex((p) => p.key === btn.dataset.pick);
+      if (idx >= 0) advancePrompt(idx);
+    });
+  });
+
+  // =========================================================================
+  // TAB 3: Clicker Forge
+  // =========================================================================
+  const clickState = { total: 0, left: 0, right: 0, middle: 0, dbl: 0, times: [] };
+  const crystalBtn = document.getElementById("crystalBtn");
+  const crystalZone = document.getElementById("crystalZone");
+
+  function spawnClickRing(clientX, clientY) {
+    const rect = crystalZone.getBoundingClientRect();
+    const ring = document.createElement("div");
+    ring.className = "click-ring";
+    ring.style.left = `${clientX - rect.left}px`;
+    ring.style.top = `${clientY - rect.top}px`;
+    crystalZone.appendChild(ring);
+    setTimeout(() => ring.remove(), 550);
+  }
+
+  function updateClickUi(btnLabel) {
+    document.getElementById("t3Total").textContent = clickState.total;
+    document.getElementById("t3Dbl").textContent = clickState.dbl;
+    document.getElementById("t3DblRow").textContent = clickState.dbl;
+    document.getElementById("t3Left").textContent = clickState.left;
+    document.getElementById("t3Right").textContent = clickState.right;
+    document.getElementById("t3Middle").textContent = clickState.middle;
+    document.getElementById("t3Last").textContent = btnLabel;
+  }
+
+  crystalBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+  crystalBtn.addEventListener("mousedown", (e) => {
+    if (e.button === 1) e.preventDefault();
+    clickState.total += 1;
+    clickState.times.push(performance.now());
+    let name = "LEFT";
+    if (e.button === 0) clickState.left += 1;
+    else if (e.button === 2) { clickState.right += 1; name = "RIGHT"; }
+    else if (e.button === 1) { clickState.middle += 1; name = "MIDDLE"; }
+    crystalBtn.classList.add("pulse");
+    setTimeout(() => crystalBtn.classList.remove("pulse"), 80);
+    spawnClickRing(e.clientX, e.clientY);
+    updateClickUi(name);
+  });
+  crystalBtn.addEventListener("dblclick", () => {
+    clickState.dbl += 1;
+    updateClickUi("DOUBLE");
+  });
+
+  // =========================================================================
+  // TAB 4: Loot Chest Hunt
+  // =========================================================================
+  let chestPinned = false;
+  let chestHits = 0;
+  let chestMisses = 0;
+  const recentOffsets = [];
+  const uniqueOffsetSet = new Set();
+  const arenaEl = document.getElementById("dungeonArena");
+  const chestBtn = document.getElementById("chestBtn");
+
+  function placeChest(centered) {
+    const w = arenaEl.clientWidth || 520;
+    const h = arenaEl.clientHeight || 320;
+    const size = 56;
+    const pad = 20;
+    const x = centered ? Math.round((w - size) / 2) : Math.round(pad + Math.random() * Math.max(20, w - size - pad * 2));
+    const y = centered ? Math.round((h - size) / 2) : Math.round(pad + Math.random() * Math.max(20, h - size - pad * 2));
+    chestBtn.style.left = `${x}px`;
+    chestBtn.style.top = `${y}px`;
+  }
+
+  function renderScatter() {
+    const ret = document.getElementById("scatterReticle");
+    ret.querySelectorAll(".hit-dot").forEach((d) => d.remove());
+    const scale = 1.9; // maps +-30px comfortably inside 124x124 reticle
+    recentOffsets.forEach((o, i) => {
+      const dot = document.createElement("div");
+      dot.className = "hit-dot" + (i === 0 ? " latest" : "");
+      const px = Math.max(6, Math.min(118, 62 + o.dx * scale));
+      const py = Math.max(6, Math.min(118, 62 + o.dy * scale));
+      dot.style.left = `${px}px`;
+      dot.style.top = `${py}px`;
+      ret.appendChild(dot);
+    });
+    document.getElementById("offsetList").innerHTML = recentOffsets.length
+      ? recentOffsets.map((o, i) => `${i === 0 ? "▶" : " "} (${o.dx >= 0 ? "+" : ""}${o.dx}, ${o.dy >= 0 ? "+" : ""}${o.dy}) px`).join("<br>")
+      : "Waiting for chest clicks...";
+  }
+
+  chestBtn.addEventListener("mousedown", (e) => {
+    e.stopPropagation();
+    const r = chestBtn.getBoundingClientRect();
+    const dx = Math.round(e.clientX - (r.left + r.width / 2));
+    const dy = Math.round(e.clientY - (r.top + r.height / 2));
+    chestHits += 1;
+    uniqueOffsetSet.add(`${dx},${dy}`);
+    recentOffsets.unshift({ dx, dy });
+    if (recentOffsets.length > 12) recentOffsets.pop();
+
+    document.getElementById("t4Hits").textContent = chestHits;
+    document.getElementById("t4LastOff").textContent = `(${dx >= 0 ? "+" : ""}${dx}, ${dy >= 0 ? "+" : ""}${dy})`;
+    document.getElementById("t4Unique").textContent = uniqueOffsetSet.size;
+    renderScatter();
+
+    if (!chestPinned) placeChest(false);
+  });
+
+  arenaEl.addEventListener("mousedown", (e) => {
+    if (e.target === arenaEl) {
+      chestMisses += 1;
+      document.getElementById("t4Miss").textContent = chestMisses;
+    }
+  });
+
+  document.getElementById("cModeRandom").addEventListener("click", () => {
+    chestPinned = false;
+    document.getElementById("cModeRandom").classList.add("active");
+    document.getElementById("cModePin").classList.remove("active");
+    placeChest(false);
+  });
+  document.getElementById("cModePin").addEventListener("click", () => {
+    chestPinned = true;
+    document.getElementById("cModePin").classList.add("active");
+    document.getElementById("cModeRandom").classList.remove("active");
+    placeChest(true);
+  });
+
+  // =========================================================================
+  // TAB 5: Crafting Loop + Mouse Trail Canvas
+  // =========================================================================
+  let craftStep = 1;
+  let craftLoops = 0;
+  let craftErr = 0;
+  let loopStartTime = null;
+  const craftBtns = [1, 2, 3, 4].map((n) => document.getElementById(`cStep${n}`));
+
+  function updateCraftUi(msg) {
+    craftBtns.forEach((b, i) => {
+      const idx = i + 1;
+      b.classList.toggle("completed", idx < craftStep);
+      b.classList.toggle("next-step", idx === craftStep);
+    });
+    document.getElementById("t5Loops").textContent = craftLoops;
+    document.getElementById("t5Step").textContent = `${craftStep} / 4`;
+    document.getElementById("t5Err").textContent = craftErr;
+    document.getElementById("nextStepLabel").textContent = `STEP ${craftStep}`;
+    if (msg) document.getElementById("craftStatus").textContent = msg;
+  }
+
+  function advanceCraftStep(step) {
+    if (step !== craftStep) {
+      craftErr += 1;
+      updateCraftUi(lang === "zh" ? `顺序不对：当前应执行第 ${craftStep} 步` : `Out of order: expected Step ${craftStep}`);
+      return;
+    }
+    if (step === 1) loopStartTime = performance.now();
+    if (step < 4) {
+      craftStep += 1;
+      updateCraftUi(lang === "zh" ? `已完成第 ${step} 步，请继续第 ${craftStep} 步` : `Step ${step} done — proceed to Step ${craftStep}`);
+    } else {
+      craftLoops += 1;
+      const elapsed = loopStartTime ? ((performance.now() - loopStartTime) / 1000).toFixed(2) : "0.00";
+      document.getElementById("t5Time").textContent = `${elapsed} s`;
+      craftStep = 1;
+      loopStartTime = null;
+      updateCraftUi(lang === "zh" ? `第 ${craftLoops} 轮完成！已复位等待下一轮` : `Loop #${craftLoops} complete! Reset to Step 1.`);
+    }
+  }
+  craftBtns.forEach((b) => b.addEventListener("click", () => advanceCraftStep(Number(b.dataset.step))));
+
+  const craftPanel = document.getElementById("craftPanel");
+  const trailCanvas = document.getElementById("trailCanvas");
+  const trailCtx = trailCanvas.getContext("2d");
+  const trailPoints = [];
+
+  function resizeTrailCanvas() {
+    trailCanvas.width = craftPanel.clientWidth || 800;
+    trailCanvas.height = craftPanel.clientHeight || 320;
+  }
+  window.addEventListener("resize", resizeTrailCanvas);
+  craftPanel.addEventListener("mousemove", (e) => {
+    if (!trailEnabled || activeTab !== "recorder") return;
+    const r = craftPanel.getBoundingClientRect();
+    trailPoints.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+    if (trailPoints.length > 60) trailPoints.shift();
+  });
+  document.getElementById("trailToggleBtn").addEventListener("click", () => {
+    trailEnabled = !trailEnabled;
+    document.getElementById("trailToggleBtn").classList.toggle("active", trailEnabled);
+    document.getElementById("trailToggleBtn").textContent = trailEnabled ? I18N[lang].mouseTrailOn : I18N[lang].mouseTrailOff;
+  });
+
+  function renderTrailLoop() {
+    if (activeTab === "recorder") {
+      trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+      if (trailEnabled && trailPoints.length > 1) {
+        const now = performance.now();
+        for (let i = 1; i < trailPoints.length; i++) {
+          const p0 = trailPoints[i - 1];
+          const p1 = trailPoints[i];
+          const age = now - p1.t;
+          if (age > 900) continue;
+          const alpha = 1 - age / 900;
+          trailCtx.strokeStyle = `rgba(100, 181, 246, ${alpha * 0.85})`;
+          trailCtx.lineWidth = 3 * alpha + 1;
+          trailCtx.lineCap = "round";
+          trailCtx.beginPath();
+          trailCtx.moveTo(p0.x, p0.y);
+          trailCtx.lineTo(p1.x, p1.y);
+          trailCtx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(renderTrailLoop);
+  }
+  requestAnimationFrame(renderTrailLoop);
+
+  // =========================================================================
+  // TAB 6: ScanCode & HID Lab
+  // =========================================================================
+  const KBD_ROWS = [
+    [{ c: "Digit1", l: "1" }, { c: "Digit2", l: "2" }, { c: "Digit3", l: "3" }, { c: "Digit4", l: "4" }],
+    [{ c: "KeyQ", l: "Q" }, { c: "KeyW", l: "W" }, { c: "KeyE", l: "E" }, { c: "KeyR", l: "R" }],
+    [{ c: "KeyA", l: "A" }, { c: "KeyS", l: "S" }, { c: "KeyD", l: "D" }, { c: "KeyF", l: "F" }],
+    [{ c: "ShiftLeft", l: "Shift", cls: "wide" }, { c: "Space", l: "Space", cls: "space" }, { c: "Enter", l: "Enter", cls: "wide" }]
+  ];
+  const downAt = {};
+  let lastKeyDownTs = null;
+
+  function buildKbd() {
+    const board = document.getElementById("kbdBoard");
+    board.innerHTML = "";
+    KBD_ROWS.forEach((row) => {
+      const rEl = document.createElement("div");
+      rEl.className = "kbd-row";
+      row.forEach((k) => {
+        const keyEl = document.createElement("div");
+        keyEl.className = `vkey ${k.cls || ""}`;
+        keyEl.id = `vkey-${k.c}`;
+        keyEl.textContent = k.l;
+        rEl.appendChild(keyEl);
+      });
+      board.appendChild(rEl);
+    });
+  }
+
+  function appendHidLog(key, code, type, extra) {
+    const list = document.getElementById("hidLogList");
+    const line = document.createElement("div");
+    line.className = "hid-log-line";
+    line.innerHTML = `<span>[${type}] key=<b>${key}</b></span><span class="code">${code}</span><span>${extra}</span>`;
+    list.prepend(line);
+    while (list.children.length > 40) list.lastChild.remove();
+  }
+
+  // =========================================================================
+  // Global Keyboard Dispatch
+  // =========================================================================
+  window.addEventListener("keydown", (e) => {
+    if (e.repeat) return;
+    const now = performance.now();
+
+    // Tab 1 dispatch
+    if (activeTab === "skill") {
+      const sk = SKILLS.find((s) => s.code === e.code || s.key.toLowerCase() === e.key.toLowerCase());
+      if (sk) {
+        if (e.code === "Space") e.preventDefault();
+        triggerSkill(sk);
+      }
+    }
+
+    // Tab 2 dispatch
+    if (activeTab === "visualKey") {
+      const target = PROMPTS[currentPromptIdx];
+      if (e.code === target.code || e.key.toUpperCase() === target.key) {
+        promptMatches += 1;
+        const reactMs = Math.round(now - promptShownAt);
+        document.getElementById("t2Matches").textContent = promptMatches;
+        document.getElementById("t2React").textContent = `${reactMs} ms`;
+        document.getElementById("t2State").textContent = "MATCHED!";
+        const card = document.getElementById("promptCard");
+        card.classList.add("success-flash");
+        setTimeout(() => card.classList.remove("success-flash"), 260);
+        if (!visualFrozen) advancePrompt();
+      }
+    }
+
+    // Tab 5 step 3 Space/F shortcut
+    if (activeTab === "recorder" && (e.code === "Space" || e.code === "KeyF")) {
+      e.preventDefault();
+      advanceCraftStep(3);
+    }
+
+    // Tab 6 HID lab (always capture while tab active)
+    const vkey = document.getElementById(`vkey-${e.code}`) || (e.code === "ShiftRight" ? document.getElementById("vkey-ShiftLeft") : null);
+    if (vkey) vkey.classList.add("down");
+    const gap = lastKeyDownTs ? Math.round(now - lastKeyDownTs) : null;
+    lastKeyDownTs = now;
+    downAt[e.code] = now;
+    if (activeTab === "hid") {
+      document.getElementById("t6Key").textContent = e.key === " " ? "Space" : e.key;
+      document.getElementById("t6Code").textContent = e.code;
+      document.getElementById("t6Gap").textContent = gap !== null ? `${gap} ms` : "- ms";
+      appendHidLog(e.key === " " ? "Space" : e.key, e.code, "DOWN", gap !== null ? `+${gap}ms` : "-");
+    }
+  });
+
+  window.addEventListener("keyup", (e) => {
+    const vkey = document.getElementById(`vkey-${e.code}`) || (e.code === "ShiftRight" ? document.getElementById("vkey-ShiftLeft") : null);
+    if (vkey) vkey.classList.remove("down");
+    const start = downAt[e.code];
+    delete downAt[e.code];
+    if (activeTab === "hid" && start) {
+      const hold = Math.round(performance.now() - start);
+      document.getElementById("t6Hold").textContent = `${hold} ms`;
+      appendHidLog(e.key === " " ? "Space" : e.key, e.code, "UP", `hold ${hold}ms`);
+    }
+  });
+
+  // Live rates tick (Keys/sec & CPS)
+  setInterval(() => {
+    const cutoff = performance.now() - 1000;
+    skillState.times = skillState.times.filter((t) => t >= cutoff);
+    clickState.times = clickState.times.filter((t) => t >= cutoff);
+    document.getElementById("t1Kps").textContent = skillState.times.length.toFixed(1);
+    document.getElementById("t3Cps").textContent = clickState.times.length.toFixed(1);
+  }, 150);
+
+  // Reset all counters
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    skillState.casts = 0;
+    skillState.clears = 0;
+    skillState.maxHp = 2000;
+    skillState.hp = 2000;
+    skillState.times = [];
+    skillState.logs = [];
+    Object.keys(skillState.counts).forEach((k) => { skillState.counts[k] = 0; });
+    buildSkillBar();
+    document.getElementById("t1Casts").textContent = "0";
+    document.getElementById("t1Clears").textContent = "0";
+    document.getElementById("t1Last").textContent = "-";
+    document.getElementById("t1Log").innerHTML = "";
+    document.getElementById("bossTitle").textContent = "TRAINING CORE MK-1";
+    document.getElementById("bossHpText").textContent = "2000 / 2000 HP";
+    document.getElementById("bossHpFill").style.width = "100%";
+
+    promptMatches = 0;
+    document.getElementById("t2Matches").textContent = "0";
+    document.getElementById("t2React").textContent = "- ms";
+    document.getElementById("t2State").textContent = visualFrozen ? "FROZEN" : "READY";
+
+    clickState.total = clickState.left = clickState.right = clickState.middle = clickState.dbl = 0;
+    clickState.times = [];
+    updateClickUi("-");
+
+    chestHits = chestMisses = 0;
+    recentOffsets.length = 0;
+    uniqueOffsetSet.clear();
+    document.getElementById("t4Hits").textContent = "0";
+    document.getElementById("t4Miss").textContent = "0";
+    document.getElementById("t4LastOff").textContent = "-";
+    document.getElementById("t4Unique").textContent = "0";
+    renderScatter();
+    placeChest(chestPinned);
+
+    craftStep = 1;
+    craftLoops = 0;
+    craftErr = 0;
+    loopStartTime = null;
+    trailPoints.length = 0;
+    document.getElementById("t5Time").textContent = "- s";
+    updateCraftUi(lang === "zh" ? "已重置，请从第 1 步开始。" : "Reset. Click Step 1 to start a loop.");
+
+    document.getElementById("hidLogList").innerHTML = "";
+    document.getElementById("t6Key").textContent = "-";
+    document.getElementById("t6Code").textContent = "-";
+    document.getElementById("t6Hold").textContent = "- ms";
+    document.getElementById("t6Gap").textContent = "- ms";
+  });
+
+  // Boot
+  buildSkillBar();
+  buildKbd();
+  applyI18n();
+  updateCraftUi();
+  placeChest(false);
+  startAutoCycle();
+})();
+</script>
+</body>
+</html>
