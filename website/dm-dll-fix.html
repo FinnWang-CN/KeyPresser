@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Fix Missing or Unloadable dm.dll | KeyPresser</title>
+  <meta name="description" content="Step-by-step troubleshooting guide when KeyPresser reports dm.dll is missing or fails to initialize: Windows Security Protection history & exclusions, antivirus quarantine recovery, 32-bit COM registration, and clean reinstall.">
+  <link rel="canonical" href="https://keypresser.onepeak.cn/dm-dll-fix.html">
+  <link rel="alternate" hreflang="en" href="https://keypresser.onepeak.cn/dm-dll-fix.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://keypresser.onepeak.cn/dm-dll-fix-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://keypresser.onepeak.cn/dm-dll-fix.html">
+  <link rel="stylesheet" href="membership-pages.css">
+  <link rel="icon" href="keypresser.ico">
+  <style>
+    .lead { font-size: 1.05rem; color: #e8e0f5; }
+    .step-card {
+      background: #211833;
+      border: 1px solid #503e6a;
+      border-radius: 1rem;
+      padding: clamp(1.1rem, 3vw, 1.5rem);
+      margin: 1.25rem 0;
+    }
+    .step-card h2 { margin-top: 0; color: #ffffff; }
+    .step-card h3 { font-size: 1.08rem; margin: 1.25rem 0 0.45rem; color: #f1e6ff; }
+    .tip-box, .warn-box {
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      border: 1px solid #503e6a;
+    }
+    .tip-box { background: #1b142b; border-left: 4px solid #86efac; }
+    .warn-box { background: #26172a; border-left: 4px solid #fbbf24; }
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #fff;
+      background: #2d2244;
+      border: 1px solid #5d4b7a;
+      border-radius: 0.35rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: #241a38;
+      padding: 0.12rem 0.38rem;
+      border-radius: 0.3rem;
+      color: #f3e8ff;
+      word-break: break-all;
+    }
+    pre {
+      background: #0d0917;
+      border: 1px solid #3a304d;
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      margin: 0.6rem 0 1rem;
+    }
+    pre code { background: transparent; padding: 0; color: #c4f1be; }
+    .meta-note { font-size: 0.92rem; color: #b8add0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="page-wrap">
+      <a class="brand" href="index-en.html">
+        <img src="logo.png" alt="KeyPresser">
+        <span>KeyPresser</span>
+      </a>
+      <a href="index-en.html#download">Download</a>
+      <a href="dm-dll-fix-zh.html">简体中文</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <article>
+      <h1>How to Fix Missing or Unloadable dm.dll</h1>
+      <p class="lead">
+        KeyPresser uses the automation component <code>dm.dll</code> for window binding, image recognition, and background input simulation. If KeyPresser warns that <code>dm.dll</code> cannot be loaded, it is almost always because antivirus software quarantined the file or COM registration lacked administrator rights.
+      </p>
+
+      <div class="tip-box">
+        <p style="margin:0;">
+          <strong>10-second quick check:</strong> Open your KeyPresser installation folder (default: <code>C:\Program Files (x86)\KeyPresser\</code>) and check whether <code>dm.dll</code> (~804 KB) exists.<br>
+          • <strong>dm.dll is missing</strong>: It was quarantined or removed during/after installation → follow <strong>Step 1</strong> (and <strong>Step 3</strong> if already purged).<br>
+          • <strong>dm.dll exists, but the warning still appears</strong>: COM registration failed or real-time protection is blocking it → follow <strong>Step 2</strong> to register it manually, and verify your exclusion in <strong>Step 1</strong>.
+        </p>
+      </div>
+
+      <div class="warn-box">
+        <p style="margin:0;">
+          <strong>Safety notice:</strong> Only restore files or add exclusions when you are certain the installer came from an official source (<a href="index-en.html#download">Official Website</a>, <a href="https://github.com/FinnWang-CN/KeyPresser/releases">GitHub Releases</a>, or <a href="https://gitcode.com/FinnWang/KeyPresser/releases">GitCode Releases</a>).
+        </p>
+      </div>
+
+      <section class="step-card">
+        <h2>Step 1: Restore dm.dll from Security Quarantine &amp; Add Folder Exclusion</h2>
+        <p>If you only restore <code>dm.dll</code> without adding an exclusion, background scans will quarantine it again. Always add the installation folder to your exclusion/trust list.</p>
+
+        <h3>1. Windows Security (Microsoft Defender on Windows 10 / 11)</h3>
+        <ol>
+          <li><strong>Restore the quarantined file:</strong> Press <kbd>Win</kbd>, type <strong>Windows Security</strong>, and open it → select <strong>Virus &amp; threat protection</strong> → under <em>Current threats</em>, click <strong>Protection history</strong> (you can use <strong>Filters</strong> → <strong>Quarantined Items</strong>).</li>
+          <li>Click the entry mentioning <code>dm.dll</code> or <code>KeyPresser</code> → expand <strong>Actions</strong> → select <strong>Restore</strong> (or <strong>Allow on device</strong>) → confirm any UAC prompt.</li>
+          <li><strong>Add a folder exclusion to prevent re-quarantine:</strong> Go back to <strong>Virus &amp; threat protection</strong> → under <em>Virus &amp; threat protection settings</em>, click <strong>Manage settings</strong> → scroll down to <strong>Exclusions</strong> and click <strong>Add or remove exclusions</strong>.</li>
+          <li>Click <strong>+ Add an exclusion</strong> → choose <strong>Folder</strong> → select your KeyPresser installation folder (default: <code>C:\Program Files (x86)\KeyPresser</code>).</li>
+        </ol>
+        <p class="meta-note">Note: If the <strong>Restore</strong> button is missing or greyed out (the file has already been purged), add the folder exclusion first, then run <strong>Step 3</strong> to reinstall cleanly.</p>
+
+        <h3>2. Third-Party Antivirus (360 Total Security, Huorong, Tencent PC Manager, etc.)</h3>
+        <ol>
+          <li>Open your antivirus application and navigate to <strong>Virus Scan</strong> / <strong>Protection History</strong> → <strong>Quarantine</strong> (or <strong>Recovery Zone</strong>).</li>
+          <li>Select <code>dm.dll</code> and click <strong>Restore</strong> (choose “Restore and trust” if prompted).</li>
+          <li>Open the antivirus <strong>Trust List</strong> / <strong>Exclusions</strong> settings and add the entire <code>KeyPresser</code> installation folder so future scans do not delete <code>dm.dll</code>.</li>
+        </ol>
+      </section>
+
+      <section class="step-card">
+        <h2>Step 2: Register the 32-bit COM Component Manually (if dm.dll Exists)</h2>
+        <p><code>dm.dll</code> is a <strong>32-bit (x86) COM DLL</strong>. On 64-bit Windows, you must register it using the 32-bit <code>SysWOW64\regsvr32.exe</code> from an elevated Command Prompt.</p>
+        <ol>
+          <li>Press <kbd>Win</kbd> and type <code>cmd</code>.</li>
+          <li>Right-click <strong>Command Prompt</strong> and choose <strong>Run as administrator</strong>.</li>
+          <li>Run the following command (adjust the path if you installed KeyPresser elsewhere):</li>
+        </ol>
+        <pre><code>C:\Windows\SysWOW64\regsvr32.exe "C:\Program Files (x86)\KeyPresser\dm.dll"</code></pre>
+        <p>Wait for the dialog saying <strong>“DllRegisterServer in ... succeeded”</strong>, click OK, and restart KeyPresser.</p>
+        <ul>
+          <li><strong>“The specified module could not be found”</strong>: Verify <code>dm.dll</code> is actually in that folder (if not, complete Step 1 or Step 3), or reinstall via Step 3 to repair the Visual C++ (x86) runtime.</li>
+          <li><strong>“Access denied / call failed (0x80070005 / 0x80004005)”</strong>: Ensure Command Prompt was launched <em>as administrator</em> and that Step 1’s folder exclusion is active.</li>
+        </ul>
+      </section>
+
+      <section class="step-card">
+        <h2>Step 3: Clean Reinstall from the Official Installer</h2>
+        <p>If <code>dm.dll</code> was permanently removed or Visual C++ runtime files are incomplete:</p>
+        <ol>
+          <li>Download the latest installer from the <a href="index-en.html#download">KeyPresser Download Page</a>.</li>
+          <li>Make sure your installation folder is excluded in Windows Security / your antivirus (Step 1).</li>
+          <li>Right-click the installer → <strong>Run as administrator</strong>, and install to a standard local folder (e.g., <code>C:\Program Files (x86)\KeyPresser</code>; avoid read-only folders, temp folders, or cloud-synced directories).</li>
+          <li>The installer deploys <code>dm.dll</code> and automatically installs the <code>Microsoft Visual C++ 2015–2022 (x86)</code> runtime if missing.</li>
+        </ol>
+      </section>
+
+      <section class="step-card">
+        <h2>Step 4: Still Failing? Report to Support</h2>
+        <p>If KeyPresser still cannot load <code>dm.dll</code> after completing the steps above, please reach out so we can investigate:</p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:finnsoft@qq.com">finnsoft@qq.com</a></li>
+          <li><strong>QQ User Group:</strong> <code>901882848</code></li>
+        </ul>
+        <p>Please include:</p>
+        <ul>
+          <li>Your Windows version (e.g., Windows 11 24H2) and KeyPresser version;</li>
+          <li>Whether <code>dm.dll</code> is present in the folder and any error message shown by the <code>regsvr32.exe</code> command in Step 2;</li>
+          <li>The antivirus product name and exact detection name from Protection history / Quarantine;</li>
+          <li>If a crash also occurred, attach <code>%LOCALAPPDATA%\KeyPresser\crash.log</code>.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="page-wrap">
+      <a href="index-en.html">Back to Home</a>
+      <a href="index-en.html#download">Download KeyPresser</a>
+      <a href="dm-dll-fix-zh.html">简体中文指南</a>
+    </nav>
+  </footer>
+</body>
+</html>

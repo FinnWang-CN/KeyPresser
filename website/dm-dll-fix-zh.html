@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缺少或无法加载 dm.dll 的处理方案 | KeyPresser</title>
+  <meta name="description" content="KeyPresser 提示缺少或无法加载 dm.dll 时的完整排查与恢复步骤：Windows 安全中心保护历史记录、360/火绒/电脑管家隔离区恢复、32 位 COM 组件手动注册与重装指南。">
+  <link rel="canonical" href="https://keypresser.onepeak.cn/dm-dll-fix-zh.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://keypresser.onepeak.cn/dm-dll-fix-zh.html">
+  <link rel="alternate" hreflang="en" href="https://keypresser.onepeak.cn/dm-dll-fix.html">
+  <link rel="alternate" hreflang="x-default" href="https://keypresser.onepeak.cn/dm-dll-fix.html">
+  <link rel="stylesheet" href="membership-pages.css">
+  <link rel="icon" href="keypresser.ico">
+  <style>
+    .lead { font-size: 1.05rem; color: #e8e0f5; }
+    .step-card {
+      background: #211833;
+      border: 1px solid #503e6a;
+      border-radius: 1rem;
+      padding: clamp(1.1rem, 3vw, 1.5rem);
+      margin: 1.25rem 0;
+    }
+    .step-card h2 { margin-top: 0; color: #ffffff; }
+    .step-card h3 { font-size: 1.08rem; margin: 1.25rem 0 0.45rem; color: #f1e6ff; }
+    .tip-box, .warn-box {
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      border: 1px solid #503e6a;
+    }
+    .tip-box { background: #1b142b; border-left: 4px solid #86efac; }
+    .warn-box { background: #26172a; border-left: 4px solid #fbbf24; }
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #fff;
+      background: #2d2244;
+      border: 1px solid #5d4b7a;
+      border-radius: 0.35rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: #241a38;
+      padding: 0.12rem 0.38rem;
+      border-radius: 0.3rem;
+      color: #f3e8ff;
+      word-break: break-all;
+    }
+    pre {
+      background: #0d0917;
+      border: 1px solid #3a304d;
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      margin: 0.6rem 0 1rem;
+    }
+    pre code { background: transparent; padding: 0; color: #c4f1be; }
+    .meta-note { font-size: 0.92rem; color: #b8add0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="page-wrap">
+      <a class="brand" href="./">
+        <img src="logo.png" alt="KeyPresser">
+        <span>KeyPresser</span>
+      </a>
+      <a href="./#download">官网下载</a>
+      <a href="dm-dll-fix.html">English</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <article>
+      <h1>缺少或无法加载 dm.dll 处理方案</h1>
+      <p class="lead">
+        KeyPresser 依赖自动化组件 <code>dm.dll</code> 实现窗口绑定、识图与后台键鼠仿真。当系统提示缺少或无法加载 <code>dm.dll</code> 时，绝大多数情况是组件被安全软件误隔离，或未以管理员权限完成 COM 组件注册。
+      </p>
+
+      <div class="tip-box">
+        <p style="margin:0;">
+          <strong>先花 10 秒快速判断原因：</strong>打开 KeyPresser 安装目录（默认为 <code>C:\Program Files (x86)\KeyPresser\</code>），查看其中是否存在 <code>dm.dll</code>（约 804 KB）。<br>
+          • <strong>目录里没有 dm.dll</strong>：被安全软件隔离/删除，或安装不完整 → 请先看 <strong>步骤一</strong>（若已被彻底清理则继续 <strong>步骤三</strong>）。<br>
+          • <strong>目录里有 dm.dll 但仍报错</strong>：通常为权限不足导致 32 位 COM 注册失败，或安全软件阻止读取 → 请按 <strong>步骤二</strong> 手动注册，必要时核对 <strong>步骤一</strong> 信任区。
+        </p>
+      </div>
+
+      <div class="warn-box">
+        <p style="margin:0;">
+          <strong>安全确认提示：</strong>请仅对确认从官方渠道（<a href="./#download">官网</a>、<a href="https://gitcode.com/FinnWang/KeyPresser/releases">GitCode Releases</a>、<a href="https://github.com/FinnWang-CN/KeyPresser/releases">GitHub Releases</a>）下载的安装包执行恢复或添加排除项操作。
+        </p>
+      </div>
+
+      <section class="step-card">
+        <h2>步骤一：从安全软件隔离区恢复 dm.dll 并添加目录信任</h2>
+        <p>仅恢复文件但不加入信任区/排除项，下次后台扫描时仍会被再次隔离。建议“先恢复、再加安装目录信任”。</p>
+
+        <h3>1. Windows 10 / 11 自带 Windows 安全中心（Microsoft Defender）</h3>
+        <ol>
+          <li><strong>恢复被隔离文件：</strong>按 <kbd>Win</kbd> 键搜索并打开 <strong>Windows 安全中心</strong> → 点击 <strong>病毒和威胁防护</strong> → 在「当前威胁」下方点击 <strong>保护历史记录</strong>（可在右上角「筛选器」中选择 <strong>已隔离项</strong>）。</li>
+          <li>在列表中找到与 <code>dm.dll</code> 或 <code>KeyPresser</code> 相关的记录，点击展开 → 点击右下角 <strong>操作</strong> → 选择 <strong>还原</strong>（或 <strong>在设备上允许</strong>）→ 若弹出用户账户控制（UAC）窗口请点 <strong>是</strong>。</li>
+          <li><strong>添加文件夹排除项防再次误删：</strong>返回 <strong>病毒和威胁防护</strong> → 在「病毒和威胁防护设置」下方点击 <strong>管理设置</strong> → 下滑到 <strong>排除项</strong>，点击 <strong>添加或删除排除项</strong>。</li>
+          <li>点击 <strong>+ 添加排除项</strong> → 选择 <strong>文件夹</strong> → 选中 KeyPresser 安装目录（默认 <code>C:\Program Files (x86)\KeyPresser</code>），确认添加。</li>
+        </ol>
+        <p class="meta-note">注：若「保护历史记录」中已看不到「还原」按钮（文件已被系统策略自动清理），请先完成第 3–4 步添加文件夹排除项，再执行 <strong>步骤三</strong> 重新覆盖安装即可。</p>
+
+        <h3>2. 360 安全卫士</h3>
+        <ol>
+          <li>打开 360 安全卫士 → 进入 <strong>木马查杀</strong> → 点击下方（或右上角查杀历史中的）<strong>恢复区</strong>。</li>
+          <li>在列表中勾选被隔离的 <code>dm.dll</code>，点击 <strong>恢复</strong>，并在弹窗中勾选 <strong>“恢复后信任此文件，不再查杀”</strong> 后确认。</li>
+          <li>为保险起见，再回到 <strong>木马查杀</strong> → 点击 <strong>信任区</strong> → 点击 <strong>添加目录</strong>，将 KeyPresser 整个安装目录加入信任。</li>
+        </ol>
+
+        <h3>3. 火绒安全软件</h3>
+        <ol>
+          <li>打开火绒主界面 → 点击 <strong>病毒查杀</strong> → 点击 <strong>隔离区</strong>。</li>
+          <li>勾选 <code>dm.dll</code> → 点击右下角 <strong>恢复</strong>，将其还原回原安装目录。</li>
+          <li>返回 <strong>病毒查杀</strong> → 点击下方 <strong>信任区</strong> → 点击 <strong>添加文件夹</strong>，选择 KeyPresser 安装目录并确定。</li>
+        </ol>
+
+        <h3>4. 腾讯电脑管家</h3>
+        <ol>
+          <li>打开腾讯电脑管家 → 点击左侧 <strong>病毒查杀</strong> → 点击 <strong>隔离区</strong>。</li>
+          <li>勾选被拦截的 <code>dm.dll</code> → 点击 <strong>恢复</strong>。</li>
+          <li>返回 <strong>病毒查杀</strong> → 点击 <strong>信任区</strong> → 点击 <strong>添加文件夹</strong>，选择 KeyPresser 安装目录并确定。</li>
+        </ol>
+      </section>
+
+      <section class="step-card">
+        <h2>步骤二：文件存在但仍无法加载？以管理员身份手动注册 32 位 COM 组件</h2>
+        <p><code>dm.dll</code> 是 <strong>32 位（x86）COM 组件</strong>。在 64 位 Windows 上，必须使用 <code>SysWOW64</code> 目录下的 <code>regsvr32.exe</code> 并以管理员权限注册，否则会注册到错误的 64 位视图或被系统权限拦截。</p>
+        <ol>
+          <li>按 <kbd>Win</kbd> 键，输入 <code>cmd</code>。</li>
+          <li>在搜索结果中的 <strong>命令提示符</strong> 上点击右键 → 选择 <strong>以管理员身份运行</strong>。</li>
+          <li>复制并执行下方命令（如果你自定义了安装路径，请将引号内的路径改为实际路径）：</li>
+        </ol>
+        <pre><code>C:\Windows\SysWOW64\regsvr32.exe "C:\Program Files (x86)\KeyPresser\dm.dll"</code></pre>
+        <p>看到弹窗提示 <strong>“DllRegisterServer 在 ... 已成功”</strong> 后点击确定，再重新启动 KeyPresser 即可。</p>
+        <ul>
+          <li><strong>若提示“找不到指定的模块”</strong>：请核对路径中是否真的存在 <code>dm.dll</code>（若不存在请先完成步骤一或步骤三）；或安装包里的 Visual C++ (x86) 运行库未装全，建议重新运行官方安装包。</li>
+          <li><strong>若提示“拒绝访问 / 调用失败 (0x80070005 / 0x80004005)”</strong>：说明命令提示符未使用管理员身份打开，或安全软件仍在实时拦截加载，请确认步骤一中的目录信任已生效。</li>
+        </ul>
+      </section>
+
+      <section class="step-card">
+        <h2>步骤三：使用官方安装包重新覆盖安装</h2>
+        <p>如果组件已被彻底清理、或安装目录缺少运行库文件：</p>
+        <ol>
+          <li>前往 <a href="./#download">KeyPresser 官网下载页</a> 获取最新版官方安装包。</li>
+          <li>先按 <strong>步骤一</strong> 将目标安装目录加入安全软件排除项/信任区。</li>
+          <li>右键安装包选择 <strong>以管理员身份运行</strong>，按提示覆盖安装到普通本地磁盘目录（建议保持默认 <code>C:\Program Files (x86)\KeyPresser</code>，避免安装在只读目录、临时目录或网盘同步目录下）。</li>
+          <li>安装包会自动释放 <code>dm.dll</code> 并在缺少时静默安装 <code>Microsoft Visual C++ 2015–2022 (x86)</code> 运行库。</li>
+        </ol>
+      </section>
+
+      <section class="step-card">
+        <h2>步骤四：仍未解决如何反馈</h2>
+        <p>如果按上述步骤操作后依然提示无法加载 <code>dm.dll</code>，欢迎反馈定位：</p>
+        <ul>
+          <li><strong>QQ 交流群：</strong><code>901882848</code></li>
+          <li><strong>联系邮箱：</strong><a href="mailto:finnsoft@qq.com">finnsoft@qq.com</a></li>
+        </ul>
+        <p>反馈时建议一并提供以下信息，方便快速排查：</p>
+        <ul>
+          <li>Windows 系统版本（如 Windows 11 24H2 / Windows 10）与 KeyPresser 版本号；</li>
+          <li>安装目录下 <code>dm.dll</code> 是否存在，以及执行步骤二手动注册命令后的完整报错截图或文字；</li>
+          <li>安全软件名称及拦截记录里的完整检测名称；</li>
+          <li>如伴随闪退，可附带本地日志：<code>%LOCALAPPDATA%\KeyPresser\crash.log</code>（在文件资源管理器地址栏直接粘贴回车即可定位）。</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="page-wrap">
+      <a href="./">返回首页</a>
+      <a href="./#download">下载 KeyPresser</a>
+      <a href="dm-dll-fix.html">English Guide</a>
+    </nav>
+  </footer>
+</body>
+</html>
