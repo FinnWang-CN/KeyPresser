@@ -1,14 +1,14 @@
 # KeyPresser product reference
 
-Updated: 2026-12-17
+Updated: 2026-12-18
 
 KeyPresser Professional and KeyPresserNext are distinct Windows desktop tools for keyboard and mouse automation. Both are available from the official site.
 
 ## KeyPresser Professional
 
 - [English product page](https://keypresser.onepeak.cn/index-en.html) · [中文产品页](https://keypresser.onepeak.cn/)
-- Current version shown on the site: 6.7.3. The Windows installer offers English and Simplified Chinese, and includes offline help in both languages.
-- The Professional Windows installer lists FinnSoft as publisher. [Official FinnWang-CN/KeyPresser release, installer and SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.3) · [GitCode Chinese release](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.3)
+- Current version shown on the site: 6.7.4. The Windows installer offers English and Simplified Chinese, and includes offline help in both languages.
+- The Professional Windows installer lists FinnSoft as publisher. [Official FinnWang-CN/KeyPresser release, installer and SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.4) · [GitCode Chinese release](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.4)
 - Eight modules: KeyPresser, KeyPresser Image, Mouse Assistant, Mouse Assistant Image, KeyPresser Hardware (Arduino), Window Recorder, KeyMouseGo, and Python Scripting.
 - Window Recorder captures keyboard and mouse actions for a selected window. It has a repeat count, playback speed, and pause between rounds. Its default hotkeys are F8 to record, F9 to replay, and F10 to stop.
 - The standard KeyPresser module can repeat a key or shortcut at a fixed interval. Independent mode gives enabled rows separate timers. Sequential mode runs enabled rows in order.
