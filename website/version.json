@@ -1,21 +1,19 @@
 {
-  "version": "6.7.4",
+  "version": "6.7.5",
   "released_at": "2026-12-18",
-  "sha256": "3cedd836e8dad11d6c2d959020a7d29f69a0363dc958614c17f47bfd3471ca3b",
+  "sha256": "be2e1555ff40bcd97dd78e1d23460330e01aa0fb8156cb651bc42c1b3adf4f11",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.4/KeyPresser-6.7.4.exe",
-    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.4",
+    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.5/KeyPresser-6.7.5.exe",
+    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.5",
     "notes": [
-      "窗口录制回放新增「事件预览」与「脚本列表」折叠开关，默认折叠脚本列表并记忆展开状态，切换时自动调整窗口高度。",
-      "修复首页功能磁贴悬停提示气泡文字异常折行与上下裁切问题，优化高分屏下的边距与字体一致性。"
+      "自动更新检测升级为优先读取官网静态清单（version.json），并支持 GitCode / GitHub Releases API 自动兜底，内置下载域名白名单与 SHA-256 完整性校验，不再依赖业务服务端配置。"
     ]
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.4/KeyPresser-6.7.4.exe",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.4",
+    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.5/KeyPresser-6.7.5.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.5",
     "notes": [
-      "Added collapsible toggles with live item counts for Event Preview and Scripts in Window Recorder, persisting state and resizing the window automatically.",
-      "Fixed clipped and prematurely wrapped text in home screen tile hover tooltips across DPI scales."
+      "Switched automatic update checks to the static website manifest (version.json) with GitHub/GitCode Releases API fallback, trusted download host allowlisting, and SHA-256 verification."
     ]
   }
 }
