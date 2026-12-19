@@ -1,19 +1,23 @@
 {
-  "version": "6.7.5",
-  "released_at": "2026-12-18",
-  "sha256": "be2e1555ff40bcd97dd78e1d23460330e01aa0fb8156cb651bc42c1b3adf4f11",
+  "version": "6.7.6",
+  "released_at": "2026-12-19",
+  "sha256": "fffa37b7577750dba411aad87fcd0bee36c4ce441d5aa6b56d7b93dd10b22bb7",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.5/KeyPresser-6.7.5.exe",
-    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.5",
+    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.6/KeyPresser-6.7.6.exe",
+    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.6",
     "notes": [
-      "自动更新检测升级为优先读取官网静态清单（version.json），并支持 GitCode / GitHub Releases API 自动兜底，内置下载域名白名单与 SHA-256 完整性校验，不再依赖业务服务端配置。"
+      "全局修复高分屏下提示弹窗（QMessageBox）、输入弹窗及进度弹窗文字裁切与空标题问题。",
+      "优化硬件版顶部串口栏（新增未连接时的「购买开发板」按钮）与未检测到 Arduino 时的自定义提示弹窗。",
+      "优化首页「KeyPresser硬件版」副标题文案并支持磁贴副标题两行居中显示。"
     ]
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.5/KeyPresser-6.7.5.exe",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.5",
+    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.6/KeyPresser-6.7.6.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.6",
     "notes": [
-      "Switched automatic update checks to the static website manifest (version.json) with GitHub/GitCode Releases API fallback, trusted download host allowlisting, and SHA-256 verification."
+      "Fixed clipped text and blank titles in QMessageBox, QInputDialog, and ProgressDialog across HiDPI scales.",
+      "Replaced the hardware undetected prompt with a properly sized dialog and improved hardware status bar UX.",
+      "Updated the Hardware Edition home tile subtitle with clean two-line centered wrapping."
     ]
   }
 }
