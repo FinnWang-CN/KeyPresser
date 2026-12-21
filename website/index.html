@@ -4106,6 +4106,175 @@
 .seo-hero-links a { display:inline-flex; align-items:center; justify-content:center; padding:.5rem .8rem; border:1px solid #71639d; border-radius:999px; color:#e4d9ff; background:#29223d; font-size:.875rem; line-height:1.35; text-decoration:none; max-width:100%; overflow-wrap:anywhere; }
 .seo-hero-links a:hover,.seo-hero-links a:focus-visible { background:#49366f; color:#fff; outline:2px solid #c4b5fd; outline-offset:2px; }
 @media(max-width:600px){ .seo-hero-links {gap:.45rem;} .seo-hero-links a {font-size:.8rem;padding:.45rem .65rem;} }
+
+/* 支付宝扫码领红包悬浮挂件（仅中文官网） */
+.rp-aside {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 196px;
+  z-index: 900;
+  border-radius: 16px;
+  padding: 10px;
+  background: rgba(20, 18, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 18px 42px rgba(0, 0, 0, 0.55);
+}
+.rp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.rp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd59e;
+  letter-spacing: -0.01em;
+}
+.rp-badge svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.rp-close {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(235, 235, 245, 0.72);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.rp-close:hover { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.rp-poster-btn {
+  appearance: none;
+  width: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #c83232;
+  cursor: zoom-in;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.rp-poster-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(211, 47, 47, 0.35);
+}
+.rp-poster-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.rp-hint {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(235, 235, 245, 0.68);
+}
+.rp-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 950;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 210, 160, 0.35);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e53935 0%, #b71c1c 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 26px rgba(211, 47, 47, 0.45);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.rp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(211, 47, 47, 0.55);
+}
+.rp-fab svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.rp-aside.collapsed { display: none; }
+.rp-aside.collapsed + .rp-fab { display: inline-flex; }
+@media (max-width: 1620px) {
+  .rp-aside { display: none !important; }
+  .rp-fab { display: inline-flex; }
+}
+.rp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.rp-modal.open { display: flex; }
+.rp-modal-card {
+  position: relative;
+  width: min(360px, 88vw);
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  background: rgba(20, 18, 30, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+.rp-modal-card img {
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+.rp-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.rp-modal-close:hover { background: rgba(0, 0, 0, 0.8); }
+.rp-modal-cap {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: rgba(235, 235, 245, 0.72);
+  line-height: 1.45;
+}
 </style>
 </head>
 <body>
@@ -4865,6 +5034,89 @@
 			})();
 
     </script>
+<aside class="rp-aside" id="rpAside" aria-label="支付宝扫码领红包">
+  <div class="rp-head">
+    <span class="rp-badge">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="2.5" width="16" height="19" rx="3" fill="#e53935" stroke="#ffd59e" stroke-width="1.4"/>
+        <path d="M4 8.5c4.5 2.4 11.5 2.4 16 0" stroke="#ffd59e" stroke-width="1.4"/>
+        <circle cx="12" cy="11.5" r="2.2" fill="#ffd59e"/>
+      </svg>
+      支付宝领红包
+    </span>
+    <button type="button" class="rp-close" id="rpClose" aria-label="收起红包卡片" title="收起">×</button>
+  </div>
+  <button type="button" class="rp-poster-btn" id="rpOpenModal" aria-label="放大查看支付宝领红包二维码">
+    <img src="alipay-redpacket.jpg" alt="支付宝扫码领红包" width="640" height="929" loading="lazy" />
+  </button>
+  <div class="rp-hint">支付宝扫码 · 点击放大</div>
+</aside>
+
+<button type="button" class="rp-fab" id="rpFab" aria-label="打开支付宝领红包二维码">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="4" y="2.5" width="16" height="19" rx="3" fill="#ff5252" stroke="#ffe0b2" stroke-width="1.5"/>
+    <path d="M4 8.5c4.5 2.4 11.5 2.4 16 0" stroke="#ffe0b2" stroke-width="1.5"/>
+    <circle cx="12" cy="11.5" r="2.3" fill="#ffe0b2"/>
+  </svg>
+  <span>领红包</span>
+</button>
+
+<div class="rp-modal" id="rpModal" role="dialog" aria-modal="true" aria-label="支付宝扫码领红包">
+  <div class="rp-modal-card">
+    <button type="button" class="rp-modal-close" id="rpModalClose" aria-label="关闭弹窗">×</button>
+    <img src="alipay-redpacket.jpg" alt="支付宝扫码领红包" width="640" height="929" />
+    <p class="rp-modal-cap">打开支付宝「扫一扫」领取红包，天天有优惠</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var aside = document.getElementById('rpAside');
+  var closeBtn = document.getElementById('rpClose');
+  var openModalBtn = document.getElementById('rpOpenModal');
+  var fab = document.getElementById('rpFab');
+  var modal = document.getElementById('rpModal');
+  var modalClose = document.getElementById('rpModalClose');
+  if (!aside || !fab || !modal) return;
+
+  var STORAGE_KEY = 'kp_site_rp_collapsed';
+  try {
+    if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+      aside.classList.add('collapsed');
+    }
+  } catch (e) {}
+
+  function openModal() { modal.classList.add('open'); }
+  function closeModal() { modal.classList.remove('open'); }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      aside.classList.add('collapsed');
+      try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+    });
+  }
+  if (openModalBtn) {
+    openModalBtn.addEventListener('click', openModal);
+  }
+  fab.addEventListener('click', function () {
+    if (window.innerWidth <= 1620) {
+      openModal();
+    } else {
+      aside.classList.remove('collapsed');
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+  });
+  if (modalClose) {
+    modalClose.addEventListener('click', closeModal);
+  }
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+</script>
 <script src="analytics-events.js" defer></script>
 </body>
 
