@@ -1,23 +1,23 @@
 {
-  "version": "6.7.6",
-  "released_at": "2026-12-19",
-  "sha256": "fffa37b7577750dba411aad87fcd0bee36c4ce441d5aa6b56d7b93dd10b22bb7",
+  "version": "6.7.7",
+  "released_at": "2026-12-21",
+  "sha256": "dc336fe7792631c3d652d10c8241cf6c33853c96f2752fa4e2b322c16a04f0ed",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.6/KeyPresser-6.7.6.exe",
-    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.6",
+    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.7/KeyPresser-6.7.7.exe",
+    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7",
     "notes": [
-      "全局修复高分屏下提示弹窗（QMessageBox）、输入弹窗及进度弹窗文字裁切与空标题问题。",
-      "优化硬件版顶部串口栏（新增未连接时的「购买开发板」按钮）与未检测到 Arduino 时的自定义提示弹窗。",
-      "优化首页「KeyPresser硬件版」副标题文案并支持磁贴副标题两行居中显示。"
+      "优化高分屏（4K / 150% DPI）下各工具子窗口初始宽度，界面更紧凑清晰",
+      "主窗口底部快捷栏新增「授权」按钮，支持一键打开在线授权登录窗口",
+      "全面升级中英文离线帮助文档，新增八大工具选择指南、新版暗色截图与完整「窗口录制回放」教程"
     ]
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.6/KeyPresser-6.7.6.exe",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.6",
+    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.7/KeyPresser-6.7.7.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7",
     "notes": [
-      "Fixed clipped text and blank titles in QMessageBox, QInputDialog, and ProgressDialog across HiDPI scales.",
-      "Replaced the hardware undetected prompt with a properly sized dialog and improved hardware status bar UX.",
-      "Updated the Hardware Edition home tile subtitle with clean two-line centered wrapping."
+      "Improved initial sub-window sizing on high-DPI (4K / 150%) displays for a cleaner, more compact layout",
+      "Added a direct License button to the home screen footer bar",
+      "Overhauled Chinese and English offline user guides with an 8-module selector, fresh dark-theme screenshots, and complete offline Window Recorder documentation"
     ]
   }
 }
