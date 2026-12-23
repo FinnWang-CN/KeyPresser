@@ -2,33 +2,71 @@ English | [简体中文](readme.zh-CN.md)
 
 # KeyPresser
 
-## 1. Overview
+Windows automation suite for keyboard scheduling, image-based triggers, auto-clicking, window-relative macro recording, and optional Arduino HID hardware output.
 
-KeyPresser is an open-source Windows tool for automating keystrokes. It can send input to a selected window while that window is in the background.
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(x64)-0078D4?logo=windows&logoColor=white)](https://keypresser.onepeak.cn/index-en.html#download)
+[![License](https://img.shields.io/badge/Open--Source%20License-MIT-green)](LICENSE)
+[![Latest Release](https://img.shields.io/badge/Pro%20Release-v6.7.7-2ea44f)](https://github.com/FinnWang-CN/KeyPresser/releases)
+[![itch.io](https://img.shields.io/badge/itch.io-%2414.99%20One--Time-FA5C5C?logo=itch.io&logoColor=white)](https://finnwang.itch.io/keypresser)
+[![Website](https://img.shields.io/badge/Website-keypresser.onepeak.cn-1d7bf2)](https://keypresser.onepeak.cn/index-en.html)
 
-Choose a target window, use the checkboxes to select which keyboard messages to send, and pick a key from the dropdown. Set the interval between keystrokes, then use **Start** and **Stop** to control playback.
+<p align="center">
+  <img src="website/carousel/keypresser-professional-en.png" alt="KeyPresser Home UI" width="330" />
+  &nbsp;&nbsp;
+  <img src="website/carousel/mod-keypresser-en.webp" alt="KeyPresser Keyboard Module" width="330" />
+</p>
 
-- **Free edition:** Download the source code from this repository and build it yourself.
-- **Professional edition:** [Download from the official website](https://keypresser.onepeak.cn/index-en.html#download).
+## Editions at a Glance
 
-## 2. Open-source edition
+| Edition | Price | Format & Account | Modules Included | Link |
+| --- | --- | --- | --- | --- |
+| **Open-Source Edition (MIT)** | Free | Build from source (`KeyPresser.pro` / Qt) | Basic background window key-pressing | Source code in this repo |
+| **Standalone Portable Edition** | **$14.99 USD** (one-time) | 100% local offline portable ZIP, no account required | **6 core modules** (Keyboard, Image-to-Key, Mouse Assistant, Mouse Image, Window Recorder, Arduino HID) | [Get on itch.io](https://finnwang.itch.io/keypresser) |
+| **Professional Edition (v6.7.7)** | 3-day free trial | Installer with online updates & account | **Full 8 modules** (6 core + `KeyMouseGo` + `Python Scripting`) | [Download](https://keypresser.onepeak.cn/index-en.html#download) · [Pricing](https://keypresser.onepeak.cn/pricing.html) · [Releases & Checksums](https://github.com/FinnWang-CN/KeyPresser/releases) |
 
-The source code for the free edition is available in this repository under the [MIT License](LICENSE).
+## Core Modules & Highlights
 
-## 3. Professional edition — Windows macro recorder
+### 6 Core Modules (Standalone & Professional)
 
-KeyPresser Professional is a separate commercial edition with window-specific keyboard and mouse recording and playback, image recognition, Mouse Assistant and Python scripting. Background input compatibility depends on the target application and input mode.
+- **KeyPresser (Keyboard)**: Background, Windows, and DirectX key scheduling with independent parallel or sequential triggers, key hold / press duration, randomized intervals, bulk `.txt`/`.csv` import, and a scheduled timer popup.
+- **KeyPresser Image**: Injection-free WGC, DXGI, and GDI screen capture triggers keystrokes when a template icon matches (with similarity, color tolerance, random offset, and 1-click test match).
+- **Mouse Assistant**: Fixed-coordinate auto-clicker supporting Left/Right/Middle click, async double-click, scroll wheel, and a crosshair coordinate picker.
+- **Mouse Assistant Image**: Matches template icons in memory and clicks their center with optional random pixel offset.
+- **Window Recorder**: Records and replays mouse and keyboard macros relative to a target window.
+- **Hardware HID (Arduino Leonardo)**: Optional physical USB-HID keyboard output mode for compatible setups.
 
-**[Download for Windows — free 3-day trial](https://keypresser.onepeak.cn/index-en.html#download)** | [Pricing](https://keypresser.onepeak.cn/pricing.html) | [Release notes and checksums](https://github.com/FinnWang-CN/KeyPresser/releases) | [Notepad++ recording tutorial](https://keypresser.onepeak.cn/notepad-plus-plus-macro-tutorial.html)
+### Professional-Only Extras
 
-The MIT license applies to the open-source edition in this repository, not the separate Professional installer.
+- **KeyMouseGo**: Full keyboard and mouse action recorder and replay tool.
+- **Python Scripting**: Write and run custom Python automation scripts directly inside the app.
 
-<img width="1693" height="949" alt="KeyPresser Professional interface" src="https://github.com/user-attachments/assets/8afebed0-6851-4cd5-81ca-5efc17cc5e42" />
+### Built for Safe Automation
 
-## 4. Custom development
+- Dark and Light themes with bilingual UI (**English / 简体中文**).
+- Triple emergency stop protection for safe, predictable playback.
+- Designed for desktop and QA automation, RSI/accessibility relief, and single-player/idle games. Background input compatibility depends on the target application and input mode.
 
-For additional features or custom development, contact **FinnSoft** on WeChat.
+## Open-Source Edition (Build from Source)
 
-## Website maintenance
+The MIT-licensed open-source edition lives at the root of this repository (`KeyPresser.pro`, `keypresser.cpp`, `main.cpp`, etc.). It provides a lightweight background window key-presser that you can build yourself on Windows with **Qt** (`qmake` or Qt Creator).
+
+Choose a target window, select which keyboard messages to send, pick a key and interval, and control playback with **Start** and **Stop**.
+
+> The [MIT License](LICENSE) applies to the open-source edition in this repository, not the separate Standalone Portable or Professional builds.
+
+## Guides & Resources
+
+- [Official Website](https://keypresser.onepeak.cn/index-en.html) · [Download (3-day trial)](https://keypresser.onepeak.cn/index-en.html#download) · [Pricing](https://keypresser.onepeak.cn/pricing.html)
+- [itch.io Standalone Portable Edition ($14.99)](https://finnwang.itch.io/keypresser)
+- [Release Notes & Checksums](https://github.com/FinnWang-CN/KeyPresser/releases)
+- [Notepad++ Macro Recording Tutorial](https://keypresser.onepeak.cn/notepad-plus-plus-macro-tutorial.html)
+- [Privacy Policy](https://keypresser.onepeak.cn/privacy.html)
+
+## Support & Custom Development
+
+- **Email**: `finnsoft@qq.com`
+- **WeChat**: `FinnSoft`
+
+## Website Maintenance
 
 The official website is deployed from [`website/`](website/README.md) in this repository using GitHub Pages. Its public address remains https://keypresser.onepeak.cn/.
