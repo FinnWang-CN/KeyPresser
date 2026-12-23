@@ -2,7 +2,7 @@
 
 # KeyPresser
 
-Windows 自动化工具套件，集键盘定时按键、无注入找图触发、鼠标连点、窗口相对录制回放与可选 Arduino 物理 USB-HID 出键于一体。
+Windows 自动化工具套件，集键盘定时按键、无注入找图触发、鼠标连点、窗口相对录制回放与Arduino 硬件模拟按键于一体。
 
 [![Platform](https://img.shields.io/badge/平台-Windows%2010%2F11%20(x64)-0078D4?logo=windows&logoColor=white)](https://keypresser.onepeak.cn/)
 [![License](https://img.shields.io/badge/开源协议-MIT-green)](LICENSE)
@@ -33,7 +33,7 @@ Windows 自动化工具套件，集键盘定时按键、无注入找图触发、
 - **鼠标助手**：轻量定点连点器，支持左/右/中键、异步双击、滚轮动作与十字准星拾取坐标。
 - **鼠标助手识图版**：在内存中定位目标图标并点击中心位置，支持随机像素偏移。
 - **窗口录制回放**：相对目标窗口录制与倍速循环回放键鼠轨迹。
-- **KeyPresser 硬件版（Arduino Leonardo）**：可选物理 USB-HID 键盘输出模式。
+- **KeyPresser 硬件版（Arduino Leonardo）**：通过 Arduino Leonardo（USB-HID）硬件模拟键盘输入；当标准版、识图版在特定软件或游戏中不生效时可使用此版本。
 
 ### 专业版专属扩展模块
 

@@ -2,7 +2,7 @@ English | [简体中文](readme.zh-CN.md)
 
 # KeyPresser
 
-Windows automation suite for keyboard scheduling, image-based triggers, auto-clicking, window-relative macro recording, and optional Arduino HID hardware output.
+Windows automation suite for keyboard scheduling, image-based triggers, auto-clicking, window-relative macro recording, and optional Arduino USB-HID hardware keyboard simulation.
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(x64)-0078D4?logo=windows&logoColor=white)](https://keypresser.onepeak.cn/index-en.html#download)
 [![License](https://img.shields.io/badge/Open--Source%20License-MIT-green)](LICENSE)
@@ -33,7 +33,7 @@ Windows automation suite for keyboard scheduling, image-based triggers, auto-cli
 - **Mouse Assistant**: Fixed-coordinate auto-clicker supporting Left/Right/Middle click, async double-click, scroll wheel, and a crosshair coordinate picker.
 - **Mouse Assistant Image**: Matches template icons in memory and clicks their center with optional random pixel offset.
 - **Window Recorder**: Records and replays mouse and keyboard macros relative to a target window.
-- **Hardware HID (Arduino Leonardo)**: Optional physical USB-HID keyboard output mode for compatible setups.
+- **Hardware HID (Arduino Leonardo)**: Simulates hardware-level USB-HID keyboard input via an Arduino Leonardo — use when the Standard or Image editions don't work with a target app.
 
 ### Professional-Only Extras
 
