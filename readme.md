@@ -8,12 +8,21 @@ Windows automation suite for keyboard scheduling, image-based triggers, auto-cli
 [![License](https://img.shields.io/badge/Open--Source%20License-MIT-green)](LICENSE)
 [![Latest Release](https://img.shields.io/badge/Pro%20Release-v6.7.7-2ea44f)](https://github.com/FinnWang-CN/KeyPresser/releases)
 [![itch.io](https://img.shields.io/badge/itch.io-%2414.99%20One--Time-FA5C5C?logo=itch.io&logoColor=white)](https://finnwang.itch.io/keypresser)
+[![YouTube](https://img.shields.io/badge/YouTube-Watch%20Demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/mELIWQ57JWo)
 [![Website](https://img.shields.io/badge/Website-keypresser.onepeak.cn-1d7bf2)](https://keypresser.onepeak.cn/index-en.html)
 
 <p align="center">
   <img src="website/carousel/keypresser-professional-en.png" alt="KeyPresser Home UI" width="330" />
   &nbsp;&nbsp;
   <img src="website/carousel/mod-keypresser-en.webp" alt="KeyPresser Keyboard Module" width="330" />
+</p>
+
+## Video Overview
+
+<p align="center">
+  <a href="https://youtu.be/mELIWQ57JWo">
+    <img src="website/carousel/keypresser-youtube-thumb.png" alt="Watch KeyPresser v1.0 6-in-1 Windows Automation Suite Demo on YouTube" width="680" />
+  </a>
 </p>
 
 ## Editions at a Glance

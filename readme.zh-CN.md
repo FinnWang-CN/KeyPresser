@@ -8,12 +8,21 @@ Windows 自动化工具套件，集键盘定时按键、无注入找图触发、
 [![License](https://img.shields.io/badge/开源协议-MIT-green)](LICENSE)
 [![Latest Release](https://img.shields.io/badge/专业版-v6.7.7-2ea44f)](https://github.com/FinnWang-CN/KeyPresser/releases)
 [![itch.io](https://img.shields.io/badge/itch.io-%2414.99%20买断便携版-FA5C5C?logo=itch.io&logoColor=white)](https://finnwang.itch.io/keypresser)
+[![YouTube](https://img.shields.io/badge/YouTube-观看演示视频-FF0000?logo=youtube&logoColor=white)](https://youtu.be/mELIWQ57JWo)
 [![Website](https://img.shields.io/badge/官网-keypresser.onepeak.cn-1d7bf2)](https://keypresser.onepeak.cn/)
 
 <p align="center">
   <img src="website/carousel/home-6.7.0.png" alt="KeyPresser 中文主界面" width="330" />
   &nbsp;&nbsp;
   <img src="website/carousel/mod-keypresser-zh.webp" alt="KeyPresser 键盘模块界面" width="330" />
+</p>
+
+## 演示视频
+
+<p align="center">
+  <a href="https://youtu.be/mELIWQ57JWo">
+    <img src="website/carousel/keypresser-youtube-thumb.png" alt="观看 KeyPresser v1.0 6合1 Windows 自动化套件演示视频" width="680" />
+  </a>
 </p>
 
 ## 版本对比一览
