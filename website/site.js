@@ -60,6 +60,76 @@
     });
   }
 
+
+  // 1b. OS-aware Download Dock + one-click copy buttons
+  const osTabs = Array.from(document.querySelectorAll('[data-os-tab]'));
+  const osPanels = Array.from(document.querySelectorAll('[data-os-panel]'));
+  const activateOs = (os) => {
+    const target = os === 'mac' ? 'mac' : 'win';
+    document.documentElement.dataset.os = target;
+    document.documentElement.classList.add('os-ready');
+    osTabs.forEach((btn) => {
+      const active = btn.dataset.osTab === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    osPanels.forEach((panel) => {
+      const active = panel.dataset.osPanel === target;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+    });
+  };
+  const detectOs = () => {
+    if (location.hash === '#download-mac') return 'mac';
+    if (location.hash === '#download-win') return 'win';
+    if (document.documentElement.dataset.os === 'mac' || document.documentElement.dataset.os === 'win') {
+      return document.documentElement.dataset.os;
+    }
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    const ua = navigator.userAgent || '';
+    return /mac/i.test(platform) || /macintosh|mac os x/i.test(ua) ? 'mac' : 'win';
+  };
+  if (osTabs.length) {
+    activateOs(detectOs());
+    osTabs.forEach((btn) => {
+      btn.addEventListener('click', () => activateOs(btn.dataset.osTab));
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#download-mac') activateOs('mac');
+      if (location.hash === '#download-win') activateOs('win');
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || '';
+      if (!text) return;
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btn.classList.add('copied');
+        btn.textContent = isEnglish ? 'Copied' : '已复制';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = orig;
+        }, 1800);
+      } catch {
+        // ignore clipboard failure
+      }
+    });
+  });
+
   // 2. Mobile drawer toggle
   const menuBtn = document.getElementById('nav-menu-btn');
   const drawer = document.getElementById('mobile-drawer');

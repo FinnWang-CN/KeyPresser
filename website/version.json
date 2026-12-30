@@ -19,5 +19,19 @@
       "Added a direct License button to the home screen footer bar",
       "Overhauled Chinese and English offline user guides with an 8-module selector, fresh dark-theme screenshots, and complete offline Window Recorder documentation"
     ]
+  },
+  "mac": {
+    "version": "6.7.7",
+    "arm64": {
+      "sha256": "da1327711da666af8150ab176e8d84bae3e3e1aab44696f90e84d7cfd91e13ba",
+      "zh": {
+        "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.7/KeyPresser-6.7.7-mac.dmg",
+        "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7"
+      },
+      "en": {
+        "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.7/KeyPresser-6.7.7-mac.dmg",
+        "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7"
+      }
+    }
   }
 }
