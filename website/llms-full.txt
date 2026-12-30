@@ -1,8 +1,8 @@
 # KeyPresser product reference
 
-Updated: 2026-12-21
+Updated: 2026-12-30
 
-KeyPresser Professional and KeyPresserNext are distinct Windows desktop tools for keyboard and mouse automation. Both are available from the official site.
+KeyPresser Professional and KeyPresserNext are distinct desktop tools for keyboard and mouse automation. Both are available from the official sites.
 
 ## KeyPresser Professional
 
@@ -23,12 +23,12 @@ KeyPresser Professional and KeyPresserNext are distinct Windows desktop tools fo
 
 ## KeyPresserNext
 
-- [English product information](https://keypresser.onepeak.cn/keypresser-next-en.html) · [中文产品页](https://keypresser.onepeak.cn/keypresser-next.html)
-- The desktop interface is available in Simplified Chinese. New users can try the app for 15 days without signing up. Continued use requires membership. These terms apply to Next.
-- Keyboard, mouse, and image recognition actions share one editable list. Recordings can be edited after capture. The NextCore engine supports sequential and independent execution.
+- [English product information](https://keypressernext.onepeak.cn/en.html) · [中文产品页](https://keypressernext.onepeak.cn/)
+- Current version shown on the site: 1.2.7. Supports Windows 10/11 (64-bit) and macOS 12.3+ (Apple Silicon). The desktop interface supports English and Simplified Chinese. New users can try the app for 15 days without signing up. Continued use requires membership. These terms apply to Next.
+- Keyboard, mouse, image recognition, and OCR text actions share one editable list. Recordings can be edited after capture. Supports sequential and independent execution.
 - Default hotkeys: F8 to record and F9 to run or stop. Workflows use a .kpn project and a same-named asset folder when image templates are needed.
-- [MCP and DeepSeek Harness setup](https://keypresser.onepeak.cn/keypresser-next-en.html#agent) covers connection setup, target-window binding, action-row editing, and running scripts.
-- [KeyPresserNext FAQ](https://keypresser.onepeak.cn/keypresser-next-en.html#faq) · [Next 常见问题](https://keypresser.onepeak.cn/keypresser-next.html#faq)
+- [MCP and DeepSeek Harness setup](https://keypressernext.onepeak.cn/en.html#agent) covers connection setup, target-window binding, action-row editing, and running scripts.
+- [KeyPresserNext FAQ](https://keypressernext.onepeak.cn/en.html#faq) · [Next 常见问题](https://keypressernext.onepeak.cn/#faq)
 
 ## Support
 

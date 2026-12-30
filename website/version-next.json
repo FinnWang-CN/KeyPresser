@@ -17,5 +17,19 @@
       "Switched automatic update checks to the website version manifest with GitCode and GitHub Releases API fallback, removing backend config dependency.",
       "Added SHA-256 verification, download cancellation, and disk write error checks for installer downloads."
     ]
+  },
+  "mac": {
+    "version": "1.2.7",
+    "arm64": {
+      "sha256": "10ffd80ed8cb1a775e0fbf7e44f9215015189fb5ab32c178aa25d7e05b78f55c",
+      "zh": {
+        "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-mac.dmg",
+        "release_url": "https://keypressernext.onepeak.cn/"
+      },
+      "en": {
+        "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-mac.dmg",
+        "release_url": "https://keypressernext.onepeak.cn/en.html"
+      }
+    }
   }
 }
