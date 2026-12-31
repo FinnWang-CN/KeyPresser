@@ -61,9 +61,11 @@
   }
 
 
-  // 1b. OS-aware Download Dock + one-click copy buttons
+  // 1b. OS-aware Download Dock + UI showcase switcher + one-click copy buttons
   const osTabs = Array.from(document.querySelectorAll('[data-os-tab]'));
   const osPanels = Array.from(document.querySelectorAll('[data-os-panel]'));
+  let syncModulesOs = null;
+
   const activateOs = (os) => {
     const target = os === 'mac' ? 'mac' : 'win';
     document.documentElement.dataset.os = target;
@@ -78,6 +80,27 @@
       panel.classList.toggle('active', active);
       panel.hidden = !active;
     });
+    document.querySelectorAll('[data-text-win][data-text-mac]').forEach((el) => {
+      el.textContent = target === 'mac' ? el.dataset.textMac : el.dataset.textWin;
+    });
+    document.querySelectorAll('[data-href-win][data-href-mac]').forEach((el) => {
+      el.setAttribute('href', target === 'mac' ? el.dataset.hrefMac : el.dataset.hrefWin);
+    });
+    const nextImg = document.getElementById('nextPreviewImg');
+    const nextCap = document.getElementById('next-preview-caption');
+    if (nextImg) {
+      const nextSrc = target === 'mac' ? nextImg.dataset.srcMac : nextImg.dataset.srcWin;
+      const nextAlt = target === 'mac' ? nextImg.dataset.altMac : nextImg.dataset.altWin;
+      if (nextSrc && nextImg.getAttribute('src') !== nextSrc) nextImg.src = nextSrc;
+      if (nextAlt) nextImg.alt = nextAlt;
+    }
+    if (nextCap) {
+      const cap = target === 'mac' ? nextCap.dataset.captionMac : nextCap.dataset.captionWin;
+      if (cap) nextCap.textContent = cap;
+    }
+    if (typeof syncModulesOs === 'function') {
+      syncModulesOs(target);
+    }
   };
   const detectOs = () => {
     if (location.hash === '#download-mac') return 'mac';
@@ -89,16 +112,6 @@
     const ua = navigator.userAgent || '';
     return /mac/i.test(platform) || /macintosh|mac os x/i.test(ua) ? 'mac' : 'win';
   };
-  if (osTabs.length) {
-    activateOs(detectOs());
-    osTabs.forEach((btn) => {
-      btn.addEventListener('click', () => activateOs(btn.dataset.osTab));
-    });
-    window.addEventListener('hashchange', () => {
-      if (location.hash === '#download-mac') activateOs('mac');
-      if (location.hash === '#download-win') activateOs('win');
-    });
-  }
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy') || '';
@@ -184,9 +197,20 @@
   if (modulesSection && previewImg && modulesGrid) {
     const cards = Array.from(modulesGrid.querySelectorAll('.module-card[data-preview]'));
     if (cards.length) {
-      const defaultSrc = previewImg.getAttribute('src');
-      const defaultAlt = previewImg.getAttribute('alt') || '';
-      const defaultCaption = previewCaption ? previewCaption.textContent : '';
+      const getCurrentOs = () => (document.documentElement.dataset.os === 'mac' ? 'mac' : 'win');
+      const getDefaultPreview = (os = getCurrentOs()) => ({
+        src: (os === 'mac' ? previewImg.dataset.srcMac : previewImg.dataset.srcWin) || previewImg.getAttribute('src'),
+        alt: (os === 'mac' ? previewImg.dataset.altMac : previewImg.dataset.altWin) || previewImg.getAttribute('alt') || '',
+        caption: (os === 'mac' ? previewImg.dataset.captionMac : previewImg.dataset.captionWin) || (previewCaption ? previewCaption.textContent : ''),
+      });
+      const getCardPreview = (card, os = getCurrentOs()) => {
+        const src = (os === 'mac' ? card.dataset.previewMac : card.dataset.previewWin) || card.getAttribute('data-preview');
+        const alt = (os === 'mac' ? card.dataset.previewAltMac : card.dataset.previewAltWin) || card.getAttribute('data-preview-alt') || '';
+        const cap = card.getAttribute('data-preview-caption')
+          || (alt ? (isEnglish ? `Click to enlarge · ${alt}` : `点击放大 · ${alt}`) : getDefaultPreview(os).caption);
+        return { src, alt, caption: cap };
+      };
+
       const imageCache = Object.create(null);
       let revertTimer = null;
       let activeCard = null;
@@ -220,8 +244,10 @@
         return entry;
       };
 
-      ensureCached(defaultSrc);
-      cards.forEach((card) => ensureCached(card.getAttribute('data-preview')));
+      const preloadForOs = (os) => {
+        ensureCached(getDefaultPreview(os).src);
+        cards.forEach((card) => ensureCached(getCardPreview(card, os).src));
+      };
 
       const setPreview = (nextSrc, nextAlt, nextCaption, card) => {
         clearTimeout(revertTimer);
@@ -229,9 +255,10 @@
         activeCard = card || null;
 
         if (previewCaption) {
-          previewCaption.textContent = nextCaption || defaultCaption;
+          previewCaption.textContent = nextCaption || getDefaultPreview().caption;
         }
         if (previewImg.getAttribute('src') === nextSrc) {
+          if (nextAlt) previewImg.alt = nextAlt;
           return;
         }
         const myReq = ++reqId;
@@ -255,18 +282,27 @@
       };
 
       const showCardPreview = (card) => {
-        const src = card.getAttribute('data-preview');
-        const alt = card.getAttribute('data-preview-alt') || '';
-        const cap = card.getAttribute('data-preview-caption')
-          || (alt ? (isEnglish ? `Click to enlarge · ${alt}` : `点击放大 · ${alt}`) : defaultCaption);
-        setPreview(src, alt, cap, card);
+        const p = getCardPreview(card);
+        setPreview(p.src, p.alt, p.caption, card);
       };
 
       const scheduleRevert = (delayMs) => {
         clearTimeout(revertTimer);
         revertTimer = setTimeout(() => {
-          setPreview(defaultSrc, defaultAlt, defaultCaption, null);
+          const d = getDefaultPreview();
+          setPreview(d.src, d.alt, d.caption, null);
         }, delayMs);
+      };
+
+      syncModulesOs = (os) => {
+        preloadForOs(os);
+        if (activeCard) {
+          const p = getCardPreview(activeCard, os);
+          setPreview(p.src, p.alt, p.caption, activeCard);
+        } else {
+          const d = getDefaultPreview(os);
+          setPreview(d.src, d.alt, d.caption, null);
+        }
       };
 
       cards.forEach((card) => {
@@ -287,6 +323,18 @@
 
       modulesGrid.addEventListener('mouseleave', () => scheduleRevert(50));
     }
+  }
+
+  // Initialize OS switcher after #modules preview controller is wired so macOS visitors see macOS UI immediately.
+  if (osTabs.length) {
+    activateOs(detectOs());
+    osTabs.forEach((btn) => {
+      btn.addEventListener('click', () => activateOs(btn.dataset.osTab));
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#download-mac') activateOs('mac');
+      if (location.hash === '#download-win') activateOs('win');
+    });
   }
 
   // 5. Stats count-up animation (keeps 10,000+ and 24/7 intact; animates 4.8 & 99%)

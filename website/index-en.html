@@ -400,12 +400,29 @@
         <div class="modules-layout reveal">
           <div class="preview-side">
             <div class="app-frame">
-              <img id="modulesPreviewImg" src="carousel/keypresser-professional-en.png" alt="KeyPresser Professional English main interface showing all eight tools" width="410" height="740" loading="eager" decoding="async" data-zoom>
+              <img id="modulesPreviewImg" src="carousel/keypresser-professional-en.png"
+                   data-src-win="carousel/keypresser-professional-en.png"
+                   data-src-mac="carousel/mac-home-en.webp"
+                   data-alt-win="KeyPresser Professional Windows English main interface showing all eight tools"
+                   data-alt-mac="KeyPresser Professional macOS English main interface showing all eight tools"
+                   data-caption-win="Click to enlarge · KeyPresser Professional main interface"
+                   data-caption-mac="Click to enlarge · KeyPresser Professional macOS main interface"
+                   alt="KeyPresser Professional Windows English main interface showing all eight tools" width="410" height="740" loading="eager" decoding="async" data-zoom>
             </div>
             <p class="preview-caption" id="modules-preview-caption">Click to enlarge · KeyPresser Professional main interface</p>
+            <div class="os-tabs preview-os-tabs" role="tablist" aria-label="Switch preview platform">
+              <button type="button" class="os-tab active" role="tab" aria-selected="true" data-os-tab="win">Windows UI</button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-os-tab="mac">macOS UI</button>
+            </div>
           </div>
           <div class="modules-grid">
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-en.webp" data-preview-alt="KeyPresser keyboard automation sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-keypresser-en.webp"
+                 data-preview-win="carousel/mod-keypresser-en.webp"
+                 data-preview-mac="carousel/mac-mod-keypresser-en.webp"
+                 data-preview-alt="KeyPresser keyboard automation sub-window screenshot"
+                 data-preview-alt-win="KeyPresser keyboard automation sub-window screenshot"
+                 data-preview-alt-mac="KeyPresser macOS keyboard automation sub-window screenshot (CGEvent)">
               <div class="module-card-header">
                 <div class="module-icon icon-keypresser"><img src="icons/mod_keyboard.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>KeyPresser</h3>
@@ -418,7 +435,13 @@
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-keypresser-image-en.webp" data-preview-alt="KeyPresser with Image Recognition sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-keypresser-image-en.webp"
+                 data-preview-win="carousel/mod-keypresser-image-en.webp"
+                 data-preview-mac="carousel/mac-mod-keypresser-image-en.webp"
+                 data-preview-alt="KeyPresser with Image Recognition sub-window screenshot"
+                 data-preview-alt-win="KeyPresser with Image Recognition sub-window screenshot"
+                 data-preview-alt-mac="KeyPresser Image macOS sub-window screenshot (ScreenCaptureKit)">
               <div class="module-card-header">
                 <div class="module-icon icon-kp-image"><img src="icons/image_white.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>KeyPresser with Image Recognition</h3>
@@ -431,7 +454,13 @@
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-en.webp" data-preview-alt="Mouse Assistant sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-mouse-en.webp"
+                 data-preview-win="carousel/mod-mouse-en.webp"
+                 data-preview-mac="carousel/mac-mod-mouse-en.webp"
+                 data-preview-alt="Mouse Assistant sub-window screenshot"
+                 data-preview-alt-win="Mouse Assistant sub-window screenshot"
+                 data-preview-alt-mac="Mouse Assistant macOS sub-window screenshot">
               <div class="module-card-header">
                 <div class="module-icon icon-mouse"><img src="icons/mouse.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>Mouse Assistant</h3>
@@ -444,7 +473,13 @@
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-mouse-image-en.webp" data-preview-alt="Mouse Assistant with Image Recognition sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-mouse-image-en.webp"
+                 data-preview-win="carousel/mod-mouse-image-en.webp"
+                 data-preview-mac="carousel/mac-mod-mouse-image-en.webp"
+                 data-preview-alt="Mouse Assistant with Image Recognition sub-window screenshot"
+                 data-preview-alt-win="Mouse Assistant with Image Recognition sub-window screenshot"
+                 data-preview-alt-mac="Mouse Image macOS sub-window screenshot (ScreenCaptureKit)">
               <div class="module-card-header">
                 <div class="module-icon icon-mouse-image"><img src="icons/image_white.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>Mouse Assistant with Image Recognition</h3>
@@ -457,7 +492,13 @@
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-hardware-en.webp" data-preview-alt="KeyPresser Hardware Edition Arduino sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-hardware-en.webp"
+                 data-preview-win="carousel/mod-hardware-en.webp"
+                 data-preview-mac="carousel/mac-mod-hardware-en.webp"
+                 data-preview-alt="KeyPresser Hardware Edition Arduino sub-window screenshot"
+                 data-preview-alt-win="KeyPresser Hardware Edition Arduino sub-window screenshot"
+                 data-preview-alt-mac="KeyPresser Hardware Edition macOS sub-window screenshot">
               <div class="module-card-header">
                 <div class="module-icon icon-hardware"><img src="icons/hardware.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>KeyPresser Hardware Edition</h3>
@@ -470,20 +511,32 @@
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-window-recorder-en.webp" data-preview-alt="Window Recording and Playback sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-window-recorder-en.webp"
+                 data-preview-win="carousel/mod-window-recorder-en.webp"
+                 data-preview-mac="carousel/mac-mod-window-recorder-en.webp"
+                 data-preview-alt="Window Recording and Playback sub-window screenshot"
+                 data-preview-alt-win="Window Recording and Playback sub-window screenshot"
+                 data-preview-alt-mac="Window Recorder macOS sub-window screenshot (CGEvent)">
               <div class="module-card-header">
                 <div class="module-icon icon-recorder"><img src="icons/window_recorder.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>Window Recording and Playback</h3>
               </div>
               <p class="module-desc">Record keyboard and mouse input and replay it in the selected window using the configured modes</p>
               <ul class="module-features">
-                <li>Bind to a target window with Windows or DX input modes</li>
+                <li data-text-win="Bind to a target window with Windows or DX input modes" data-text-mac="Bind to a target window with ScreenCaptureKit and CGEvent modes">Bind to a target window with Windows or DX input modes</li>
                 <li>Adjust playback count, interval between runs in minutes, and playback speed</li>
                 <li>Global shortcuts to record, play, or stop, with quick script loading</li>
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-keymousego.webp" data-preview-alt="KeyMouseGo key and mouse recorder window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-keymousego.webp"
+                 data-preview-win="carousel/mod-keymousego.webp"
+                 data-preview-mac="carousel/mod-keymousego.webp"
+                 data-preview-alt="KeyMouseGo key and mouse recorder window screenshot"
+                 data-preview-alt-win="KeyMouseGo key and mouse recorder window screenshot"
+                 data-preview-alt-mac="KeyMouseGo recorder screenshot (bundled open-source macOS arm64)">
               <div class="module-card-header">
                 <div class="module-icon icon-keymousego"><img src="icons/recording.png" alt="" width="20" height="20" loading="lazy"></div>
                 <h3>KeyMouseGo</h3>
@@ -496,7 +549,13 @@
               </ul>
             </div>
 
-            <div class="module-card" tabindex="0" data-preview="carousel/mod-python-en.webp" data-preview-alt="Python Scripting system sub-window screenshot">
+            <div class="module-card" tabindex="0"
+                 data-preview="carousel/mod-python-en.webp"
+                 data-preview-win="carousel/mod-python-en.webp"
+                 data-preview-mac="carousel/mac-mod-python-en.webp"
+                 data-preview-alt="Python Scripting system sub-window screenshot"
+                 data-preview-alt-win="Python Scripting system sub-window screenshot"
+                 data-preview-alt-mac="Python Scripting macOS sub-window screenshot (native Vision OCR)">
               <div class="module-card-header">
                 <div class="module-icon icon-python"><img src="icons/pythonscrip.png" alt="" width="22" height="22" loading="lazy"></div>
                 <h3>Python Scripting</h3>
@@ -537,7 +596,12 @@
                 <li>NextCore improves background input and image recognition</li>
               </ul>
               <div class="next-actions">
-                <a class="btn btn-primary" href="https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe">Download now</a>
+                <a class="btn btn-primary"
+                   href="https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe"
+                   data-href-win="https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe"
+                   data-href-mac="https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-mac.dmg"
+                   data-text-win="Download now"
+                   data-text-mac="Download for macOS">Download now</a>
                 <a class="btn btn-secondary" href="https://keypressernext.onepeak.cn/en.html">Learn more</a>
               </div>
             </div>
@@ -558,9 +622,14 @@
           <p class="promo-links"><a href="notepad-plus-plus-macro-tutorial.html">Follow the recording tutorial</a> · <a href="pricing.html">View pricing</a> · <a href="mailto:finnsoft@qq.com">Contact support</a></p>
         </div>
 
-        <div class="notice-banner reveal">
+        <div class="notice-banner reveal os-panel active" data-os-panel="win">
           <h4>Important information</h4>
           <p>Microsoft Defender Antivirus or 360 Total Security may flag dm.dll, the automation component used by KeyPresser. If the app fails to initialize, check Protection history in Windows Security or the quarantine in 360. If dm.dll is listed, leave it quarantined and report the detection name and KeyPresser version. <a href="dm-dll-fix.html">View step-by-step dm.dll troubleshooting guide →</a></p>
+        </div>
+
+        <div class="notice-banner reveal os-panel" data-os-panel="mac" hidden>
+          <h4>macOS quick note</h4>
+          <p>The macOS build uses native <code>ScreenCaptureKit</code> and <code>CGEvent</code> — no <code>dm.dll</code> required. Grant <strong>Accessibility</strong>, <strong>Screen Recording</strong>, and <strong>Input Monitoring</strong> in System Settings on first use. If Gatekeeper blocks first launch, run <code>xattr -cr /Applications/KeyPresser.app &amp;&amp; open /Applications/KeyPresser.app</code> once in Terminal.</p>
         </div>
       </div>
     </section>

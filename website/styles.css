@@ -1900,3 +1900,29 @@ html.os-ready [data-os-panel].active {
   border-color: var(--blue-link);
   background: var(--blue-soft);
 }
+
+.preview-os-tabs {
+  margin: 12px 0 0;
+  padding: 3px;
+}
+
+.preview-os-tabs .os-tab {
+  padding: 5px 13px;
+  font-size: 12px;
+}
+
+.notice-banner.os-panel[hidden] {
+  display: none;
+}
+
+.notice-banner code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="dark"] .notice-banner code {
+  background: rgba(255, 255, 255, 0.1);
+}
