@@ -23,7 +23,7 @@
   "mac": {
     "version": "6.7.7",
     "arm64": {
-      "sha256": "496f91c93e0acde2abe75c615996b684e468b30d96a0973a7a8b55c5cd200593",
+      "sha256": "d6ac8f3dcac3cf1c15dbf1b823e8ac29094785bd3eec809d48a7ebd0088c3efd",
       "zh": {
         "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.7/KeyPresser-6.7.7-mac.dmg",
         "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7"
