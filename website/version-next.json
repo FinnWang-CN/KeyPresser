@@ -21,7 +21,7 @@
   "mac": {
     "version": "1.2.7",
     "arm64": {
-      "sha256": "10ffd80ed8cb1a775e0fbf7e44f9215015189fb5ab32c178aa25d7e05b78f55c",
+      "sha256": "1a276f9e07f55512430da9e56477066e7d635417de28b7f3fd69f8fb64da33e3",
       "zh": {
         "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-mac.dmg",
         "release_url": "https://keypressernext.onepeak.cn/"
