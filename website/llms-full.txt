@@ -1,38 +1,67 @@
-# KeyPresser product reference
+# KeyPresser Product Reference
 
-Updated: 2026-12-30
+Updated: 2026-12-31
 
-KeyPresser Professional and KeyPresserNext are distinct desktop tools for keyboard and mouse automation. Both are available from the official sites.
+KeyPresser Professional (`v6.7.7`) and KeyPresserNext (`v1.2.7`) are distinct desktop automation tools by FinnSoft / Finn Wang, both supporting **Windows 10/11 (64-bit)** and **macOS 12.3+ (Apple Silicon / arm64)** with English and Simplified Chinese interfaces.
 
-## KeyPresser Professional
+## Comparison: KeyPresser Professional vs. KeyPresserNext
 
-- [English product page](https://keypresser.onepeak.cn/index-en.html) · [中文产品页](https://keypresser.onepeak.cn/)
-- Current version shown on the site: 6.7.7. Available for Windows (`.exe`, English and Simplified Chinese installer) and macOS 12.3+ Apple Silicon (`.dmg`, built with ScreenCaptureKit & CGEvent), including offline help in both languages.
-- The Professional Windows installer lists FinnSoft as publisher. [Official FinnWang-CN/KeyPresser release, installer and SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7) · [GitCode Chinese release](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7)
-- Eight modules: KeyPresser, KeyPresser Image, Mouse Assistant, Mouse Assistant Image, KeyPresser Hardware (Arduino), Window Recorder, KeyMouseGo, and Python Scripting.
-- Window Recorder captures keyboard and mouse actions for a selected window. It has a repeat count, playback speed, and pause between rounds. Its default hotkeys are F8 to record, F9 to replay, and F10 to stop.
-- The standard KeyPresser module can repeat a key or shortcut at a fixed interval. Independent mode gives enabled rows separate timers. Sequential mode runs enabled rows in order.
-- Background input compatibility depends on the target application and the selected input mode. Normal input is intended for foreground use. Test on the target window before running a workflow.
-- [English membership pricing](https://keypresser.onepeak.cn/pricing.html): US$49 for one month, US$358 for 12 months, and US$618 for 24 months. Each is a one-time PayPal payment with no automatic renewal.
+| Feature | KeyPresser Professional v6.7.7 | KeyPresserNext v1.2.7 |
+| --- | --- | --- |
+| Official site (EN) | https://keypresser.onepeak.cn/index-en.html | https://keypressernext.onepeak.cn/en.html |
+| Official site (ZH) | https://keypresser.onepeak.cn/ | https://keypressernext.onepeak.cn/ |
+| Platforms | Windows 10/11 + macOS 12.3+ (Apple Silicon) | Windows 10/11 + macOS 12.3+ (Apple Silicon) |
+| Architecture | Eight dedicated module tools | Unified editable action row editor (`.kpn` + `.assets`) |
+| Recording | Window Recorder (`F8` / `F9` / `F10`) & KeyMouseGo | Editable down/up rows (`F8` record, `F9` run/stop) |
+| Image matching | KeyPresser Image & Mouse Assistant Image | Classic, Multiscale, and Feature matching |
+| OCR text search | Built-in Apple Vision OCR in macOS Python scripts (`PyKeyPresser_mac.py`) | Built-in Apple Vision OCR on macOS; optional OCR component on Windows |
+| Python scripting | Yes (built-in editor & script runner) | No (uses visual `.kpn` rows & AI agents) |
+| Arduino hardware | Yes (KeyPresser Hardware module) | No |
+| AI Agent (MCP / DSH) | No | Yes (`keypressernext` MCP server & `dsh-keypressernext` plugin) |
+| Free trial & pricing | 3-day trial; EN pricing US$49 / 1 mo, US$358 / 12 mo, US$618 / 24 mo (one-time PayPal) | 15-day no-signup trial; membership required afterward |
+| Releases (GitHub) | https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7 | https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7 |
+| Releases (GitCode) | https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7 | https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7 |
 
-### Step-by-step Professional tutorials
+## KeyPresser Professional (v6.7.7)
 
-- [Record and replay Notepad++ tab clicks](https://keypresser.onepeak.cn/notepad-plus-plus-macro-tutorial.html): Record a click on the second tab and then the first, set Repeats to 3, and replay. The tutorial includes an English interface screenshot, default shortcuts, and layout troubleshooting.
-- [Repeat a key every second on Windows](https://keypresser.onepeak.cn/repeat-keypresses-windows.html): Use one enabled key row in Independent mode, set both interval values to 1000 ms, and test in a blank Notepad document. The tutorial explains the start/stop hotkey and how to adjust timing.
-- [Professional FAQ](https://keypresser.onepeak.cn/index-en.html#faq) · [专业版常见问题](https://keypresser.onepeak.cn/#faq)
+- **Windows installer**: Lists FinnSoft as publisher (`.exe`), English and Simplified Chinese setup wizard.
+- **macOS build (`.dmg`, Apple Silicon `arm64`)**:
+  - Uses native **ScreenCaptureKit** window capture and **CGEvent** / **CGEventPostToPid** input simulation with Retina 1x logical coordinates.
+  - Bundles open-source **KeymouseGo v5.2.1** (`arm64`, GPL-2.0) directly inside the app bundle.
+  - Python scripting includes `PyKeyPresser_mac.py` with native **Apple Vision OCR** (`Ocr` / `FindStr` via `--mac-vision-ocr` CLI) and a built-in `example_mac.py` starter template.
+  - Dedicated bilingual macOS offline help documentation (`Contents/Resources/docs/`).
+  - Requires three macOS TCC permissions: **Accessibility** (Device Control & Data Access on newer macOS), **Screen Recording** (Screen & System Audio Recording), and **Input Monitoring**.
+  - Ad-hoc signed build: if Gatekeeper blocks first launch, clear quarantine via `xattr -cr /Applications/KeyPresser.app && open /Applications/KeyPresser.app`.
+  - Built-in auto-updater reads `https://keypresser.onepeak.cn/version.json` with GitCode / GitHub fallback and verifies **SHA-256** checksums.
+- **Eight modules**: KeyPresser, KeyPresser Image, Mouse Assistant, Mouse Assistant Image, KeyPresser Hardware (Arduino Leonardo), Window Recorder, KeyMouseGo, and Python Scripting.
+- **Default shortcuts**: Window Recorder uses `F8` to record, `F9` to replay, `F10` to stop. Standard KeyPresser repeats keys in Independent mode (per-row timers) or Sequential mode (ordered passes). Setting both min and max interval to `1000` ms repeats about once per second.
+- **English membership pricing**: https://keypresser.onepeak.cn/pricing.html — US$49 (1 month), US$358 (12 months), US$618 (24 months), one-time PayPal payment with no auto-renewal.
 
-## KeyPresserNext
+### KeyPresser Professional Tutorials
 
-- [English product information](https://keypressernext.onepeak.cn/en.html) · [中文产品页](https://keypressernext.onepeak.cn/)
-- Current version shown on the site: 1.2.7. Supports Windows 10/11 (64-bit) and macOS 12.3+ (Apple Silicon). The desktop interface supports English and Simplified Chinese. New users can try the app for 15 days without signing up. Continued use requires membership. These terms apply to Next.
-- Keyboard, mouse, image recognition, and OCR text actions share one editable list. Recordings can be edited after capture. Supports sequential and independent execution.
-- Default hotkeys: F8 to record and F9 to run or stop. Workflows use a .kpn project and a same-named asset folder when image templates are needed.
-- [MCP and DeepSeek Harness setup](https://keypressernext.onepeak.cn/en.html#agent) covers connection setup, target-window binding, action-row editing, and running scripts.
-- [KeyPresserNext FAQ](https://keypressernext.onepeak.cn/en.html#faq) · [Next 常见问题](https://keypressernext.onepeak.cn/#faq)
+- [Record and replay Notepad++ tab clicks](https://keypresser.onepeak.cn/notepad-plus-plus-macro-tutorial.html)
+- [Repeat a key every second on Windows](https://keypresser.onepeak.cn/repeat-keypresses-windows.html)
+- [Background macro recorder](https://keypresser.onepeak.cn/background-macro-recorder.html) · [中文版](https://keypresser.onepeak.cn/background-macro-recorder-zh.html)
+- [Window macro recorder](https://keypresser.onepeak.cn/window-macro-recorder.html) · [中文版](https://keypresser.onepeak.cn/window-macro-recorder-zh.html)
+- [Image recognition automation](https://keypresser.onepeak.cn/image-recognition-automation.html) · [中文版](https://keypresser.onepeak.cn/image-recognition-automation-zh.html)
+- [Automate repetitive office tasks](https://keypresser.onepeak.cn/automate-repetitive-office-tasks.html) · [中文版](https://keypresser.onepeak.cn/automate-repetitive-office-tasks-zh.html)
+- [TinyTask alternative](https://keypresser.onepeak.cn/tinytask-alternative.html) · [AutoHotkey alternative](https://keypresser.onepeak.cn/autohotkey-alternative.html)
+- [Fix missing or unloadable dm.dll](https://keypresser.onepeak.cn/dm-dll-fix.html) · [中文版](https://keypresser.onepeak.cn/dm-dll-fix-zh.html)
 
-## Support
+## KeyPresserNext (v1.2.7)
 
-If Windows Security or 360 quarantines a KeyPresser file, leave the file quarantined and keep protection enabled. Include the affected file, detection name, and product version when reporting it.
+- **Official detailed LLM reference**: https://keypressernext.onepeak.cn/llms-full.txt
+- Combines keyboard, mouse, image matching (Classic / Multiscale / Features), and OCR text search in one editable row list (`.kpn` + `.assets`).
+- Supports `sck` (ScreenCaptureKit), `cgevent` / `cgevent.pid`, and **built-in Apple Vision OCR** (`VNRecognizeTextRequest`, zero extra OCR download) on macOS 12.3+ Apple Silicon; `NextCore` engine on Windows 10/11 (64-bit).
+- Native AI Agent control via **MCP** (`keypressernext`, Cursor / Claude Code / Codex / Trae / CodeBuddy) and **DeepSeek Harness** (`dsh-keypressernext`, `action=docs`).
+- Dedicated bilingual macOS offline help documentation and SHA-256 verified auto-updates (`version-next.json` with GitCode / GitHub fallback).
+- 15-day free trial without registration.
 
-- [KeyPresser issue tracker](https://github.com/FinnWang-CN/KeyPresser/issues)
-- [Official English site](https://keypresser.onepeak.cn/index-en.html) · [中文官网](https://keypresser.onepeak.cn/)
+## Support & Security
+
+If Windows Security (Microsoft Defender) or 360 Total Security quarantines a Windows file such as `dm.dll`, keep protection enabled, note the exact detection name and product version, and report it rather than disabling antivirus globally.
+
+- GitHub Issues: https://github.com/FinnWang-CN/KeyPresser/issues
+- Official English site: https://keypresser.onepeak.cn/index-en.html
+- Official Chinese site: https://keypresser.onepeak.cn/
+- KeyPresserNext: https://keypressernext.onepeak.cn/

@@ -8,6 +8,12 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
 User-agent: DuckDuckBot
 Allow: /
 
@@ -36,7 +42,16 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-User-agent: Bytespider
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
 Allow: /
 
 User-agent: Applebot-Extended

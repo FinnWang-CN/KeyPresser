@@ -1,26 +1,29 @@
 # KeyPresser
 
-> KeyPresser Professional and KeyPresserNext are Windows and macOS (Apple Silicon) desktop automation tools. Professional separates keyboard, mouse, image recognition, and recording into modules. Next combines actions in one editable workflow. KeyPresser 专业版和 KeyPresserNext 是两款不同的 Windows 键鼠自动化工具。
+> KeyPresser Professional (v6.7.7) and KeyPresserNext (v1.2.7) are desktop keyboard and mouse automation tools for Windows and macOS (Apple Silicon). Professional organizes automation into eight dedicated modules (including bundled KeyMouseGo and Python scripting with Vision OCR on macOS); KeyPresserNext unifies keyboard, mouse, image matching, and OCR text actions in one editable workflow with MCP and DeepSeek Harness AI agent support. KeyPresser 专业版和 KeyPresserNext 是两款不同的 Windows 与 macOS（Apple Silicon）桌面键鼠自动化工具。
 
 ## Products / 产品
 
-- [KeyPresser Professional](https://keypresser.onepeak.cn/index-en.html): Windows and macOS (Apple Silicon) macro recorder and keyboard and mouse automation, with English and Simplified Chinese desktop interfaces.
-- [KeyPresser 专业版](https://keypresser.onepeak.cn/): 窗口录制回放、定时按键、鼠标助手、识图和 Python 脚本。
-- [Professional 6.7.7 release and SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7): Official Windows (.exe) and macOS Apple Silicon (.dmg) downloads, release notes and checksums ([GitCode mirror](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7) for China).
-- [Professional pricing in USD](https://keypresser.onepeak.cn/pricing.html): PayPal, one-time payments, no automatic renewal.
-- [KeyPresserNext English product information](https://keypressernext.onepeak.cn/en.html): Unified action editor for Windows and macOS (Apple Silicon), editable recordings, OCR text search, MCP/DSH agent support, and a 15-day trial without registration. The desktop interface supports English and Simplified Chinese.
-- [KeyPresserNext 中文介绍](https://keypressernext.onepeak.cn/): 支持 Windows 与 macOS 的统一动作编辑器，编辑键鼠、识图与 OCR 动作，支持顺序与独立运行。
+- [KeyPresser Professional (EN)](https://keypresser.onepeak.cn/index-en.html): Windows 10/11 & macOS 12.3+ (Apple Silicon) macro recorder, image recognition, Mouse Assistant, KeyMouseGo, Arduino hardware, and Python scripting. Bilingual UI (EN / zh-CN).
+- [KeyPresser 专业版 (中文)](https://keypresser.onepeak.cn/): v6.7.7，支持 Windows 与 macOS（Apple Silicon），内置窗口录制回放、定时按键、鼠标助手、识图、KeyMouseGo、Arduino 硬件版与 Python 脚本系统（macOS 内置 Apple Vision OCR）。
+- [KeyPresser 6.7.7 Releases & SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7): Official Windows (`.exe`) and macOS Apple Silicon (`.dmg`) downloads ([GitCode mirror](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7) for China).
+- [Professional pricing in USD](https://keypresser.onepeak.cn/pricing.html): One-time PayPal payments (US$49 / 1 mo, US$358 / 12 mo, US$618 / 24 mo), no auto-renewal.
+- [KeyPresserNext (EN)](https://keypressernext.onepeak.cn/en.html) · [KeyPresserNext 中文官网](https://keypressernext.onepeak.cn/): v1.2.7 unified action row editor for Windows and macOS (Apple Silicon), OCR / Apple Vision OCR, MCP & DeepSeek Harness control, 15-day no-signup trial.
+- [KeyPresserNext LLM summary](https://keypressernext.onepeak.cn/llms.txt) · [KeyPresserNext full reference](https://keypressernext.onepeak.cn/llms-full.txt)
 
-## Tutorials and answers / 教程与解答
+## Tutorials, Guides & FAQ / 教程与解答
 
-- [Record and replay Notepad++ tab clicks](https://keypresser.onepeak.cn/notepad-plus-plus-macro-tutorial.html): Record two clicks and replay the sequence three times using Window Recorder.
-- [Repeat a key at a fixed interval on Windows](https://keypresser.onepeak.cn/repeat-keypresses-windows.html): Configure a key row for a 1,000 ms interval in Notepad.
+- [Record and replay Notepad++ tab clicks](https://keypresser.onepeak.cn/notepad-plus-plus-macro-tutorial.html): Window Recorder step-by-step tutorial with screenshots.
+- [Repeat a key every second on Windows](https://keypresser.onepeak.cn/repeat-keypresses-windows.html): Fixed 1000 ms interval keyboard automation tutorial.
+- [Background macro recorder](https://keypresser.onepeak.cn/background-macro-recorder.html) · [后台宏录制](https://keypresser.onepeak.cn/background-macro-recorder-zh.html)
+- [Window macro recorder](https://keypresser.onepeak.cn/window-macro-recorder.html) · [指定窗口录制回放](https://keypresser.onepeak.cn/window-macro-recorder-zh.html)
+- [Image recognition automation](https://keypresser.onepeak.cn/image-recognition-automation.html) · [识图点击与按键](https://keypresser.onepeak.cn/image-recognition-automation-zh.html)
+- [Fix missing dm.dll](https://keypresser.onepeak.cn/dm-dll-fix.html) · [dm.dll 缺失处理](https://keypresser.onepeak.cn/dm-dll-fix-zh.html)
+- [TinyTask alternative](https://keypresser.onepeak.cn/tinytask-alternative.html) · [AutoHotkey alternative](https://keypresser.onepeak.cn/autohotkey-alternative.html)
 - [Professional FAQ](https://keypresser.onepeak.cn/index-en.html#faq) · [专业版常见问题](https://keypresser.onepeak.cn/#faq)
-- [KeyPresserNext FAQ](https://keypressernext.onepeak.cn/en.html#faq) · [Next 常见问题](https://keypressernext.onepeak.cn/#faq)
-- [Next MCP and DeepSeek Harness setup](https://keypressernext.onepeak.cn/en.html#agent) · [Next MCP 与 DeepSeek Harness 接入](https://keypressernext.onepeak.cn/#agent)
 - [Detailed product reference / 产品详细说明](https://keypresser.onepeak.cn/llms-full.txt)
 
-## Related projects / 同一开发者的项目
+## Related Projects / 同一开发者项目
 
 - [OnePeak](https://onepeak.cn/en/): Finn Wang’s developer homepage and project portfolio.
 - [Poise](https://poise.onepeak.cn/en/): Local-first body journal.
