@@ -1,14 +1,14 @@
 {
-  "version": "1.2.7",
-  "released_at": "2026-12-29",
+  "version": "1.2.8",
+  "released_at": "2027-01-01",
   "arm64": {
-    "sha256": "1a276f9e07f55512430da9e56477066e7d635417de28b7f3fd69f8fb64da33e3",
+    "sha256": "abc0498ab10ff489d0a4671f4ab781c05ab743358916515eebdc9f2576861307",
     "zh": {
-      "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-mac.dmg",
+      "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext-mac-1.2.8/KeyPresserNext-1.2.8-mac.dmg",
       "release_url": "https://keypressernext.onepeak.cn/"
     },
     "en": {
-      "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-mac.dmg",
+      "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext-mac-1.2.8/KeyPresserNext-1.2.8-mac.dmg",
       "release_url": "https://keypressernext.onepeak.cn/en.html"
     }
   }
