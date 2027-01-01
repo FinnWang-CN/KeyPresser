@@ -1,21 +1,19 @@
 {
-  "version": "1.2.8",
+  "version": "1.2.9",
   "released_at": "2027-01-01",
-  "sha256": "93eb1ca003935f4544ad43b90097aed4ab04f861ff7126484a7225624af3193d",
+  "sha256": "322904b81831f0dab1fbfc0dab9bd818c61157bdf85369a398a5c6067a7f6bc6",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.8/KeyPresserNext-1.2.8-setup.exe",
-    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.8",
+    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.9/KeyPresserNext-1.2.9-setup.exe",
+    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.9",
     "notes": [
-      "优化 4K / 高分屏（150% / 200% DPI）下文字、标题栏、动作行与弹窗缩放，保持窗口绑定、截图与取点 1:1 物理像素坐标一致",
-      "Windows / macOS / Android 自动更新拆分为独立清单（version-next-win.json），GitCode / GitHub 兜底改为按 .exe 资产筛选，三端发版互不干扰"
+      "修复高分屏（150% / 200% DPI）下 QSS 中 @2x 图标路径导致勾选框蓝色底与动作行 / 工具栏 / 日志区卡片背景样式失效的问题"
     ]
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.8/KeyPresserNext-1.2.8-setup.exe",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.8",
+    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.9/KeyPresserNext-1.2.9-setup.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.9",
     "notes": [
-      "Improved 4K / high-DPI (150% / 200%) font, title bar, action row, and dialog scaling while keeping 1:1 physical pixel coordinates for window binding, capture, and point picking.",
-      "Separated Windows, macOS, and Android auto-update manifests (version-next-win.json) and filtered GitCode/GitHub fallback releases by .exe assets so platform releases never interfere."
+      "Fixed a QSS resource URL syntax issue on high-DPI (150% / 200%) displays where checkboxes, toolbar cards, action row backgrounds, and log panel styles failed to apply."
     ]
   }
 }
