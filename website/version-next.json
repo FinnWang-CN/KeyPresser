@@ -33,17 +33,17 @@
     }
   },
   "android": {
-    "version": "0.2.0",
-    "sha256": "994225be9df87bddf9cb1117a8239ecfcf250693a0525bfe115a88022df7296e",
+    "version": "0.3.0",
+    "sha256": "9c72e1106ee79db4ae83f3fd12e6a140754988004f102541facac5a385d77497",
     "zh": {
-      "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.2.0-android.apk",
+      "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.0-android.apk",
       "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7",
-      "notes": "Android 0.2.0（内测中）：支持免 Root 双模式操作录制、悬浮小窗编辑器、3 算法识图 + 离线中文 OCR、内置 MCP 服务、账号与会员互通，以及应用内自动更新（SHA-256 校验与覆盖安装）。"
+      "notes": "Android 0.3.0（内测中）：新增 Shizuku 免 Root 增强后端（绕开 OriginOS / HyperOS 对微信、QQ 的无障碍风控），Shizuku 就绪后自动隐藏无障碍设置项；修复 MCP 服务客户端断开时的 Broken pipe 崩溃；优化高 DPI 屏幕编辑页起止坐标完整显示。"
     },
     "en": {
-      "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.2.0-android.apk",
+      "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.0-android.apk",
       "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7",
-      "notes": "Android 0.2.0 (Beta): Root-free dual-mode action recording, floating mini editor, 3-algorithm image matching + offline Chinese OCR, built-in MCP server, unified account & membership, and in-app auto-update with SHA-256 verification."
+      "notes": "Android 0.3.0 (Beta): Added root-free Shizuku backend to bypass OriginOS / HyperOS accessibility guards on WeChat & QQ (auto-hides Accessibility row when Shizuku is ready), fixed LocalMcpServer Broken pipe crash, and improved high-DPI action subtitle layout."
     }
   }
 }
