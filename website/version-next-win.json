@@ -1,21 +1,21 @@
 {
-  "version": "1.2.7",
-  "released_at": "2026-12-29",
-  "sha256": "fd7b67c4385725b7b006e016ed3eaf70b9a60cdaa460da7a1ce8646147c51489",
+  "version": "1.2.8",
+  "released_at": "2027-01-01",
+  "sha256": "93eb1ca003935f4544ad43b90097aed4ab04f861ff7126484a7225624af3193d",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe",
-    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7",
+    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.8/KeyPresserNext-1.2.8-setup.exe",
+    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.8",
     "notes": [
-      "自动更新改为优先读取官网版本清单，并支持 GitCode / GitHub Releases API 兜底，不再依赖服务端配置",
-      "新增安装包下载 SHA-256 校验、取消下载与磁盘写入异常检测"
+      "优化 4K / 高分屏（150% / 200% DPI）下文字、标题栏、动作行与弹窗缩放，保持窗口绑定、截图与取点 1:1 物理像素坐标一致",
+      "Windows / macOS / Android 自动更新拆分为独立清单（version-next-win.json），GitCode / GitHub 兜底改为按 .exe 资产筛选，三端发版互不干扰"
     ]
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7",
+    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.8/KeyPresserNext-1.2.8-setup.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.8",
     "notes": [
-      "Switched automatic update checks to the website version manifest with GitCode and GitHub Releases API fallback, removing backend config dependency.",
-      "Added SHA-256 verification, download cancellation, and disk write error checks for installer downloads."
+      "Improved 4K / high-DPI (150% / 200%) font, title bar, action row, and dialog scaling while keeping 1:1 physical pixel coordinates for window binding, capture, and point picking.",
+      "Separated Windows, macOS, and Android auto-update manifests (version-next-win.json) and filtered GitCode/GitHub fallback releases by .exe assets so platform releases never interfere."
     ]
   }
 }
