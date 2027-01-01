@@ -1,23 +1,21 @@
 {
-  "version": "6.7.7",
-  "released_at": "2026-12-21",
-  "sha256": "dc336fe7792631c3d652d10c8241cf6c33853c96f2752fa4e2b322c16a04f0ed",
+  "version": "6.7.8",
+  "released_at": "2027-01-01",
+  "sha256": "5d142986ac614edc80f79d2b532772b88d4e15a617418f2710c35f80ce94b9eb",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.7/KeyPresser-6.7.7.exe",
-    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7",
+    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.8/KeyPresser-6.7.8.exe",
+    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.8",
     "notes": [
-      "优化高分屏（4K / 150% DPI）下各工具子窗口初始宽度，界面更紧凑清晰",
-      "主窗口底部快捷栏新增「授权」按钮，支持一键打开在线授权登录窗口",
-      "全面升级中英文离线帮助文档，新增八大工具选择指南、新版暗色截图与完整「窗口录制回放」教程"
+      "优化 4K / 高分屏（150% / 200% DPI）下首页、工具栏、子窗口、输入框与弹窗缩放，保持 dm.dll 识图、取点与录制 1:1 物理像素坐标一致",
+      "Windows 与 macOS 自动更新拆分为独立清单（version-win.json），GitCode / GitHub 兜底改为按 .exe 资产筛选，双端发版互不干扰"
     ]
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.7/KeyPresser-6.7.7.exe",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7",
+    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.8/KeyPresser-6.7.8.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.8",
     "notes": [
-      "Improved initial sub-window sizing on high-DPI (4K / 150%) displays for a cleaner, more compact layout",
-      "Added a direct License button to the home screen footer bar",
-      "Overhauled Chinese and English offline user guides with an 8-module selector, fresh dark-theme screenshots, and complete offline Window Recorder documentation"
+      "Improved 4K / high-DPI (150% / 200%) font, toolbar, sub-window, input, and dialog scaling while keeping 1:1 physical pixel coordinates for dm.dll image matching, point picking, and recording.",
+      "Separated Windows and macOS auto-update manifests (version-win.json) and filtered GitCode/GitHub fallback releases by .exe assets so platform releases never interfere."
     ]
   },
   "mac": {

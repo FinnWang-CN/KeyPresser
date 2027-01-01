@@ -2,11 +2,11 @@
 
 Updated: 2026-12-31
 
-KeyPresser Professional (`v6.7.7`) and KeyPresserNext (`v1.2.7`) are distinct desktop automation tools by FinnSoft / Finn Wang, both supporting **Windows 10/11 (64-bit)** and **macOS 12.3+ (Apple Silicon / arm64)** with English and Simplified Chinese interfaces.
+KeyPresser Professional (`Windows v6.7.8` / `macOS v6.7.7`) and KeyPresserNext (`v1.2.7`) are distinct desktop automation tools by FinnSoft / Finn Wang, both supporting **Windows 10/11 (64-bit)** and **macOS 12.3+ (Apple Silicon / arm64)** with English and Simplified Chinese interfaces.
 
 ## Comparison: KeyPresser Professional vs. KeyPresserNext
 
-| Feature | KeyPresser Professional v6.7.7 | KeyPresserNext v1.2.7 |
+| Feature | KeyPresser Professional (Win v6.7.8 / macOS v6.7.7) | KeyPresserNext v1.2.7 |
 | --- | --- | --- |
 | Official site (EN) | https://keypresser.onepeak.cn/index-en.html | https://keypressernext.onepeak.cn/en.html |
 | Official site (ZH) | https://keypresser.onepeak.cn/ | https://keypressernext.onepeak.cn/ |
@@ -19,10 +19,10 @@ KeyPresser Professional (`v6.7.7`) and KeyPresserNext (`v1.2.7`) are distinct de
 | Arduino hardware | Yes (KeyPresser Hardware module) | No |
 | AI Agent (MCP / DSH) | No | Yes (`keypressernext` MCP server & `dsh-keypressernext` plugin) |
 | Free trial & pricing | 3-day trial; EN pricing US$49 / 1 mo, US$358 / 12 mo, US$618 / 24 mo (one-time PayPal) | 15-day no-signup trial; membership required afterward |
-| Releases (GitHub) | https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7 | https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7 |
-| Releases (GitCode) | https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7 | https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7 |
+| Releases (GitHub) | https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.8 | https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7 |
+| Releases (GitCode) | https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.8 | https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7 |
 
-## KeyPresser Professional (v6.7.7)
+## KeyPresser Professional (Win v6.7.8 / macOS v6.7.7)
 
 - **Windows installer**: Lists FinnSoft as publisher (`.exe`), English and Simplified Chinese setup wizard.
 - **macOS build (`.dmg`, Apple Silicon `arm64`)**:

@@ -1,0 +1,21 @@
+{
+  "version": "6.7.8",
+  "released_at": "2027-01-01",
+  "sha256": "5d142986ac614edc80f79d2b532772b88d4e15a617418f2710c35f80ce94b9eb",
+  "zh": {
+    "download_url": "https://gitcode.com/FinnWang/KeyPresser/releases/download/keypresser6.7.8/KeyPresser-6.7.8.exe",
+    "release_url": "https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.8",
+    "notes": [
+      "优化 4K / 高分屏（150% / 200% DPI）下首页、工具栏、子窗口、输入框与弹窗缩放，保持 dm.dll 识图、取点与录制 1:1 物理像素坐标一致",
+      "Windows 与 macOS 自动更新拆分为独立清单（version-win.json），GitCode / GitHub 兜底改为按 .exe 资产筛选，双端发版互不干扰"
+    ]
+  },
+  "en": {
+    "download_url": "https://github.com/FinnWang-CN/KeyPresser/releases/download/v6.7.8/KeyPresser-6.7.8.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.8",
+    "notes": [
+      "Improved 4K / high-DPI (150% / 200%) font, toolbar, sub-window, input, and dialog scaling while keeping 1:1 physical pixel coordinates for dm.dll image matching, point picking, and recording.",
+      "Separated Windows and macOS auto-update manifests (version-win.json) and filtered GitCode/GitHub fallback releases by .exe assets so platform releases never interfere."
+    ]
+  }
+}

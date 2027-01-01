@@ -1,12 +1,12 @@
 # KeyPresser
 
-> KeyPresser Professional (v6.7.7) and KeyPresserNext (v1.2.7) are desktop keyboard and mouse automation tools for Windows and macOS (Apple Silicon). Professional organizes automation into eight dedicated modules (including bundled KeyMouseGo and Python scripting with Vision OCR on macOS); KeyPresserNext unifies keyboard, mouse, image matching, and OCR text actions in one editable workflow with MCP and DeepSeek Harness AI agent support. KeyPresser 专业版和 KeyPresserNext 是两款不同的 Windows 与 macOS（Apple Silicon）桌面键鼠自动化工具。
+> KeyPresser Professional (Windows v6.7.8 / macOS v6.7.7) and KeyPresserNext (v1.2.7) are desktop keyboard and mouse automation tools for Windows and macOS (Apple Silicon). Professional organizes automation into eight dedicated modules (including bundled KeyMouseGo and Python scripting with Vision OCR on macOS); KeyPresserNext unifies keyboard, mouse, image matching, and OCR text actions in one editable workflow with MCP and DeepSeek Harness AI agent support. KeyPresser 专业版和 KeyPresserNext 是两款不同的 Windows 与 macOS（Apple Silicon）桌面键鼠自动化工具。
 
 ## Products / 产品
 
 - [KeyPresser Professional (EN)](https://keypresser.onepeak.cn/index-en.html): Windows 10/11 & macOS 12.3+ (Apple Silicon) macro recorder, image recognition, Mouse Assistant, KeyMouseGo, Arduino hardware, and Python scripting. Bilingual UI (EN / zh-CN).
-- [KeyPresser 专业版 (中文)](https://keypresser.onepeak.cn/): v6.7.7，支持 Windows 与 macOS（Apple Silicon），内置窗口录制回放、定时按键、鼠标助手、识图、KeyMouseGo、Arduino 硬件版与 Python 脚本系统（macOS 内置 Apple Vision OCR）。
-- [KeyPresser 6.7.7 Releases & SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.7): Official Windows (`.exe`) and macOS Apple Silicon (`.dmg`) downloads ([GitCode mirror](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.7) for China).
+- [KeyPresser 专业版 (中文)](https://keypresser.onepeak.cn/): Windows v6.7.8 / macOS v6.7.7，支持 Windows 与 macOS（Apple Silicon），内置窗口录制回放、定时按键、鼠标助手、识图、KeyMouseGo、Arduino 硬件版与 Python 脚本系统（macOS 内置 Apple Vision OCR）。
+- [KeyPresser Windows 6.7.8 Releases & SHA-256](https://github.com/FinnWang-CN/KeyPresser/releases/tag/v6.7.8): Official Windows (`.exe`) download ([GitCode mirror](https://gitcode.com/FinnWang/KeyPresser/releases/keypresser6.7.8)); macOS Apple Silicon 6.7.7 (`.dmg`) remains on `v6.7.7` / `keypresser6.7.7`.
 - [Professional pricing in USD](https://keypresser.onepeak.cn/pricing.html): One-time PayPal payments (US$49 / 1 mo, US$358 / 12 mo, US$618 / 24 mo), no auto-renewal.
 - [KeyPresserNext (EN)](https://keypressernext.onepeak.cn/en.html) · [KeyPresserNext 中文官网](https://keypressernext.onepeak.cn/): v1.2.7 unified action row editor for Windows and macOS (Apple Silicon), OCR / Apple Vision OCR, MCP & DeepSeek Harness control, 15-day no-signup trial.
 - [KeyPresserNext LLM summary](https://keypressernext.onepeak.cn/llms.txt) · [KeyPresserNext full reference](https://keypressernext.onepeak.cn/llms-full.txt)
