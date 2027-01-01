@@ -1,15 +1,15 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "released_at": "2027-01-01",
-  "sha256": "7e5a3138f3e89c7cec0da73b76f7e1e6e4e7afe92fa25e1a07066177855c8572",
+  "sha256": "267d201f4ba87ee828f55c01cf280ea6f14776a0edfb109a7d688d151adddc1e",
   "zh": {
-    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.3-android.apk",
-    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7",
-    "notes": "Android 0.3.3（内测中）：修复卸载 Shizuku App 后残留进程误判「待授权」问题；优化 Shizuku 教程弹窗底部按钮单行对齐不换行。内置官方 Shizuku 安装包，全程手机无线调试 1 分钟启用，无需电脑。"
+    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext-android-0.3.4/KeyPresserNext-0.3.4-android.apk",
+    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext-android-0.3.4",
+    "notes": "Android 0.3.4（内测中）：自动更新切换为独立清单（version-next-android.json），GitCode / GitHub 兜底改为列表接口并按 .apk 资产与最高版本筛选，收紧可信 HTTPS + .apk 地址校验；内置官方 Shizuku 安装包，全程手机无线调试即可启用，无需电脑。"
   },
   "en": {
-    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.3-android.apk",
-    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7",
-    "notes": "Android 0.3.3 (Beta): Ignore orphaned Shizuku binder when the Shizuku app is uninstalled and keep the guide dialog primary button on a single row. Includes bundled Shizuku APK for 1-tap offline install."
+    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext-android-0.3.4/KeyPresserNext-0.3.4-android.apk",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext-android-0.3.4",
+    "notes": "Android 0.3.4 (Beta): Switched auto-update to the independent version-next-android.json manifest, filtered GitCode/GitHub fallback release lists by trusted .apk assets and highest semver, and enforced HTTPS .apk URL validation. Includes bundled Shizuku APK for 1-tap offline install."
   }
 }
