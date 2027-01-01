@@ -21,7 +21,7 @@
   "mac": {
     "version": "1.2.8",
     "arm64": {
-      "sha256": "10832e0faed780ab8bb1f3cca7e8d4a467df1e3c5c9e9dab575a1cfa0e585b86",
+      "sha256": "c7363c744dbb3b698c0f8f037d52ef81cb93d815ab62acb538550d40860798a8",
       "zh": {
         "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext-mac-1.2.8/KeyPresserNext-1.2.8-mac.dmg",
         "release_url": "https://keypressernext.onepeak.cn/"
