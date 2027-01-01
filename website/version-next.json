@@ -33,17 +33,17 @@
     }
   },
   "android": {
-    "version": "0.3.2",
-    "sha256": "db7be8cd6e14b25a9333dfe694898f6ef12b63c4ffdad69dccbeac52df5a12e9",
+    "version": "0.3.3",
+    "sha256": "7e5a3138f3e89c7cec0da73b76f7e1e6e4e7afe92fa25e1a07066177855c8572",
     "zh": {
-      "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.2-android.apk",
+      "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.3-android.apk",
       "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7",
-      "notes": "Android 0.3.2（内测中）：内置官方 Shizuku 安装包，设置页点击即可离线一键安装；重写通俗版 Shizuku 4 步启动教程（全程手机操作，无需电脑）；支持稳定绕开 OriginOS / HyperOS 微信 QQ 无障碍风控。"
+      "notes": "Android 0.3.3（内测中）：修复卸载 Shizuku App 后残留进程误判「待授权」问题；优化 Shizuku 教程弹窗底部按钮单行对齐不换行。内置官方 Shizuku 安装包，全程手机无线调试 1 分钟启用，无需电脑。"
     },
     "en": {
-      "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.2-android.apk",
+      "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-0.3.3-android.apk",
       "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7",
-      "notes": "Android 0.3.2 (Beta): Bundles official Shizuku v13.6.0 APK for 1-tap offline install and rewrites the Shizuku setup guide into 4 simple phone-only steps (no PC required)."
+      "notes": "Android 0.3.3 (Beta): Ignore orphaned Shizuku binder when the Shizuku app is uninstalled and keep the guide dialog primary button on a single row. Includes bundled Shizuku APK for 1-tap offline install."
     }
   }
 }
