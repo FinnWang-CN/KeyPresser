@@ -1,0 +1,21 @@
+{
+  "version": "1.2.7",
+  "released_at": "2026-12-29",
+  "sha256": "fd7b67c4385725b7b006e016ed3eaf70b9a60cdaa460da7a1ce8646147c51489",
+  "zh": {
+    "download_url": "https://gitcode.com/FinnWang/Keypressernext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe",
+    "release_url": "https://gitcode.com/FinnWang/Keypressernext/releases/KeyPresserNext1.2.7",
+    "notes": [
+      "自动更新改为优先读取官网版本清单，并支持 GitCode / GitHub Releases API 兜底，不再依赖服务端配置",
+      "新增安装包下载 SHA-256 校验、取消下载与磁盘写入异常检测"
+    ]
+  },
+  "en": {
+    "download_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/download/KeyPresserNext1.2.7/KeyPresserNext-1.2.7-setup.exe",
+    "release_url": "https://github.com/FinnWang-CN/KeyPresserNext/releases/tag/KeyPresserNext1.2.7",
+    "notes": [
+      "Switched automatic update checks to the website version manifest with GitCode and GitHub Releases API fallback, removing backend config dependency.",
+      "Added SHA-256 verification, download cancellation, and disk write error checks for installer downloads."
+    ]
+  }
+}
